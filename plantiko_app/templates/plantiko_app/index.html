@@ -1,0 +1,1424 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plantiko — Futuristic Botanical E-Commerce</title>
+  <meta name="description" content="Experience botanical luxury with Plantiko. Self-levitating indoor plants, smart magnetic pots, and Plantiko bio-habitats." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Feather / Lucide Icons SVG CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="{% static 'plantiko_app/css/styles.css' %}" />
+  <script>
+    function openAuthTab(tab) {
+      var loginTab = document.getElementById('auth-tab-login');
+      var regTab = document.getElementById('auth-tab-register');
+      var loginPanel = document.getElementById('auth-panel-login');
+      var regPanel = document.getElementById('auth-panel-register');
+      var loginModal = document.getElementById('login-modal');
+      var gateModal = document.getElementById('entry-gate-modal');
+
+      if (gateModal) gateModal.classList.add('hidden');
+      if (loginModal) loginModal.classList.remove('hidden');
+
+      if (tab === 'register') {
+        if (loginTab) loginTab.classList.remove('active');
+        if (regTab) regTab.classList.add('active');
+        if (loginPanel) loginPanel.classList.add('hidden');
+        if (regPanel) regPanel.classList.remove('hidden');
+        try { window.history.pushState(null, '', '/register/'); } catch (e) {}
+      } else {
+        if (regTab) regTab.classList.remove('active');
+        if (loginTab) loginTab.classList.add('active');
+        if (regPanel) regPanel.classList.add('hidden');
+        if (loginPanel) loginPanel.classList.remove('hidden');
+        try { window.history.pushState(null, '', '/login/'); } catch (e) {}
+      }
+    }
+
+    function selectGateRole(role, mode) {
+      var loginRoleSelect = document.getElementById('login-role');
+      if (loginRoleSelect) loginRoleSelect.value = (role === 'gardener' || role === 'admin') ? 'gardener' : 'customer';
+
+      var regRoleSelect = document.getElementById('reg-role');
+      if (regRoleSelect) regRoleSelect.value = (role === 'gardener' || role === 'admin') ? 'gardener' : 'customer';
+
+      openAuthTab(mode || 'login');
+    }
+  </script>
+</head>
+
+<body>
+  <!-- Particle Background Canvas -->
+  <canvas id="bg-particles"></canvas>
+
+  <!-- Navigation Bar -->
+  <header class="glass-nav">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <i data-lucide="sparkles"></i>
+        </div>
+        <span class="logo-text">Plan<span class="highlight">Tiko</span></span>
+        <span class="badge-zero-g">Zero-G</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#hero" class="nav-item customer-nav-item active">Home</a>
+        <a href="#shop" class="nav-item customer-nav-item">Shop</a>
+        <a href="#categories" class="nav-item customer-nav-item">Categories</a>
+        <a href="#care-guide" class="nav-item customer-nav-item">Care Guide</a>
+        <a href="#tech" class="nav-item customer-nav-item">Levitation Tech</a>
+        <a href="#" id="nav-wishlist-link" class="nav-item customer-nav-item"><i data-lucide="heart" style="width: 14px; height: 14px; margin-right: 4px;"></i> Wishlist</a>
+        <a href="#" id="nav-orders-link" class="nav-item customer-nav-item"><i data-lucide="package" style="width: 14px; height: 14px; margin-right: 4px;"></i> My Orders <span id="nav-orders-count" class="badge-sm hidden">0</span></a>
+        <a href="#" id="nav-admin-link" class="nav-item gardener-nav-tag hidden"><i data-lucide="sprout" style="width: 14px; height: 14px; margin-right: 4px;"></i> Gardener Portal</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Search Bar -->
+        <div class="search-wrapper customer-nav-item">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="search-input" placeholder="Search floating plants, pots..." autocomplete="off" />
+          <button id="search-clear" class="search-clear hidden">&times;</button>
+          <div id="search-suggestions" class="search-suggestions hidden"></div>
+        </div>
+
+        <!-- Wishlist Button -->
+        <button id="wishlist-btn" class="icon-btn customer-nav-item" title="Wishlist">
+          <i data-lucide="heart"></i>
+          <span id="wishlist-count" class="badge">0</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button id="cart-btn" class="icon-btn cart-trigger customer-nav-item" title="Cart">
+          <i data-lucide="shopping-bag"></i>
+          <span id="cart-count" class="badge">0</span>
+        </button>
+
+        <!-- User Profile / Login Button -->
+        <button id="login-nav-btn" class="btn btn-secondary btn-sm nav-login-btn" title="Login / Account">
+          <i data-lucide="log-in" style="width: 16px; height: 16px;" id="login-nav-icon"></i>
+          <span id="user-nav-label">Login</span>
+        </button>
+        <button id="logout-nav-btn" class="btn btn-secondary btn-xs hidden" title="Logout" style="padding: 6px 10px;">
+          <i data-lucide="log-out" style="width: 14px; height: 14px;"></i>
+        </button>
+
+        <button id="profile-btn" class="icon-btn hidden" title="User Profile">
+          <i data-lucide="user"></i>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-toggle" class="icon-btn mobile-only" title="Menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Customer Storefront View -->
+  <div id="customer-view">
+    <main id="storefront-main">
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <i data-lucide="zap" class="pill-icon"></i>
+            <span>Next-Gen Levitating Botanicals</span>
+          </div>
+
+          <h1 class="hero-title">
+            Bring Nature <br />
+            <span class="gradient-text">Into Your Home</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Experience zero-gravity botanical luxury. Self-levitating indoor plants, smart magnetic habitats, and automated moisture misting designed for futuristic living.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#shop" class="btn btn-primary btn-glow">
+              <span>Explore Collection</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <button id="demo-video-btn" class="btn btn-secondary glass-btn">
+              <i data-lucide="play-circle"></i>
+              <span>Watch Zero-G Demo</span>
+            </button>
+          </div>
+
+          <!-- Quick Metrics Ticker -->
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number">15,000+</span>
+              <span class="stat-label">Zero-G Plants Delivered</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">99.9%</span>
+              <span class="stat-label">Magnetic Lock Stability</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">4.96 ★</span>
+              <span class="stat-label">Verified Buyer Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Levitation Showcase Centerpiece -->
+        <div class="hero-visual">
+          <div class="levitation-container" id="hero-levitation-card">
+            <!-- Ambient Bio Glow Ring -->
+            <div class="glow-orb"></div>
+            <div class="magnetic-field-ring ring-1"></div>
+            <div class="magnetic-field-ring ring-2"></div>
+            
+            <!-- Floating Plant Image -->
+            <div class="floating-plant-wrapper">
+              <img src="/static/plantiko_app/assets/monstera.png" alt="Floating Monstera Deliciosa" class="floating-plant-img" id="hero-plant-img" />
+              
+              <!-- Floating Interactive Hud Badges -->
+              <div class="hud-badge hud-1">
+                <i data-lucide="activity"></i>
+                <div>
+                  <span class="hud-title">MagLev Stability</span>
+                  <span class="hud-value">100% Lock</span>
+                </div>
+              </div>
+
+              <div class="hud-badge hud-2">
+                <i data-lucide="droplets"></i>
+                <div>
+                  <span class="hud-title">Smart Mist</span>
+                  <span class="hud-value">Hydrated (88%)</span>
+                </div>
+              </div>
+
+              <div class="hud-badge hud-3">
+                <i data-lucide="wind"></i>
+                <div>
+                  <span class="hud-title">Air Purifying</span>
+                  <span class="hud-value">99.4% Ozone Clean</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Glowing Plantiko Base -->
+            <div class="levitation-base">
+              <div class="base-plate">
+                <div class="base-light-ring"></div>
+                <div class="base-text">MAGLEV BIOSPHERE v4.2</div>
+              </div>
+              <div class="base-shadow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Navigation Bar Section -->
+    <section id="categories" class="section-padding">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Curated Collections</span>
+          <h2 class="section-title">Explore Plantiko Categories</h2>
+          <p class="section-subtitle">Choose from self-floating indoor greenery, rare succulents, smart ceramic bases, and bio-nutritional seeds.</p>
+        </div>
+
+        <div class="category-pills" id="category-pills">
+          <button class="cat-pill active" data-category="all">
+            <i data-lucide="grid"></i>
+            <span>All Products</span>
+          </button>
+          <button class="cat-pill" data-category="indoor">
+            <i data-lucide="home"></i>
+            <span>Indoor Plants</span>
+          </button>
+          <button class="cat-pill" data-category="succulents">
+            <i data-lucide="sun"></i>
+            <span>Succulents</span>
+          </button>
+          <button class="cat-pill" data-category="flowering">
+            <i data-lucide="flower-2"></i>
+            <span>Flowering Plants</span>
+          </button>
+          <button class="cat-pill" data-category="outdoor">
+            <i data-lucide="trees"></i>
+            <span>Outdoor & Bonsai</span>
+          </button>
+          <button class="cat-pill" data-category="pots">
+            <i data-lucide="box"></i>
+            <span>Smart Pots & Bases</span>
+          </button>
+          <button class="cat-pill" data-category="accessories">
+            <i data-lucide="wrench"></i>
+            <span>Care & Accessories</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop / Product Section -->
+    <section id="shop" class="section-padding shop-section">
+      <div class="container">
+        <div class="shop-controls">
+          <div class="results-count" id="results-count">Showing products</div>
+          
+          <div class="filter-sort-group">
+            <label for="sort-select" class="sort-label">Sort By:</label>
+            <select id="sort-select" class="glass-select">
+              <option value="featured">Featured / Popular</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid Container -->
+        <div id="product-grid" class="product-grid">
+          <!-- Dynamically Injected Cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Plant Finder Care Guide Section -->
+    <section id="care-guide" class="section-padding care-section">
+      <div class="container">
+        <div class="care-box glass-card">
+          <div class="care-grid">
+            <div class="care-intro">
+              <span class="section-tag">Interactive AI Assistant</span>
+              <h2 class="section-title">Find Your Perfect Levitating Plant</h2>
+              <p>Not sure which zero-gravity species fits your space? Select your room's light levels and care availability to get instant recommendations.</p>
+              
+              <form id="plant-quiz-form" class="quiz-form">
+                <div class="quiz-step">
+                  <label class="quiz-label"><i data-lucide="sun"></i> Sunlight Exposure:</label>
+                  <div class="quiz-options">
+                    <button type="button" class="quiz-btn active" data-param="light" data-val="low">Low / Artificial Light</button>
+                    <button type="button" class="quiz-btn" data-param="light" data-val="bright">Bright Indirect Light</button>
+                    <button type="button" class="quiz-btn" data-param="light" data-val="direct">Full Direct Sun</button>
+                  </div>
+                </div>
+
+                <div class="quiz-step">
+                  <label class="quiz-label"><i data-lucide="droplets"></i> Watering Commitment:</label>
+                  <div class="quiz-options">
+                    <button type="button" class="quiz-btn active" data-param="water" data-val="auto">Smart Auto-Mist Pot (Zero Effort)</button>
+                    <button type="button" class="quiz-btn" data-param="water" data-val="weekly">Once Weekly</button>
+                    <button type="button" class="quiz-btn" data-param="water" data-val="monthly">Bi-Weekly / Minimal</button>
+                  </div>
+                </div>
+
+                <div class="quiz-step">
+                  <label class="quiz-label"><i data-lucide="shield-check"></i> Pet Safety Preference:</label>
+                  <div class="quiz-options">
+                    <button type="button" class="quiz-btn active" data-param="pet" data-val="safe">100% Non-Toxic & Pet Safe</button>
+                    <button type="button" class="quiz-btn" data-param="pet" data-val="any">Any Safety Rating</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <div class="care-result-panel">
+              <div class="result-header">
+                <h3>Recommended Match</h3>
+                <span class="match-score">99.4% Match</span>
+              </div>
+              <div id="quiz-recommended-card" class="quiz-card-wrapper">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Science & Levitation Tech Section -->
+    <section id="tech" class="section-padding tech-section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-tag">Botanical Innovation</span>
+          <h2 class="section-title">The Science of Plantiko Botanicals</h2>
+          <p class="section-subtitle">How our patent-pending bio-magnetic field technology revolutionizes plant vitality and modern living space design.</p>
+        </div>
+
+        <div class="tech-grid">
+          <div class="tech-card glass-card">
+            <div class="tech-icon"><i data-lucide="compass"></i></div>
+            <h3>360° Electromagnetic Suspension</h3>
+            <p>Our neodymium magnetic core balances the plant pot in mid-air, allowing smooth, friction-free 360-degree rotation that maximizes sunlight absorption on all leaves.</p>
+          </div>
+
+          <div class="tech-card glass-card">
+            <div class="tech-icon"><i data-lucide="zap"></i></div>
+            <h3>Inductive Zero-Wire Power</h3>
+            <p>Power is wirelessly transferred from the base plate to the floating pot to drive built-in soil humidity sensors and glowing ambient LED pulse lights.</p>
+          </div>
+
+          <div class="tech-card glass-card">
+            <div class="tech-icon"><i data-lucide="cpu"></i></div>
+            <h3>Micro-Osmotic Moisture Regulation</h3>
+            <p>Intelligent sensors detect root moisture level and trigger micro-aerosol ultrasonic misting to maintain optimal hydration without over-watering.</p>
+          </div>
+
+          <div class="tech-card glass-card">
+            <div class="tech-icon"><i data-lucide="shield"></i></div>
+            <h3>Aerospace-Grade Thermal Pods</h3>
+            <p>Ultra-lightweight ceramic composite pots resist moisture build-up and maintain ideal root thermal conditions in any room environment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="about" class="section-padding testimonials-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Verified Customer Praise</span>
+          <h2 class="section-title">Loved by Modern Designers & Plant Enthusiasts</h2>
+        </div>
+
+        <div class="testimonial-grid">
+          <div class="testimonial-card glass-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"The levitating Monstera centerpiece completely transformed my living room. People can't stop staring at it! The magnetic field is rock solid."</p>
+            <div class="reviewer">
+              <div class="avatar">EB</div>
+              <div>
+                <span class="reviewer-name">Elena Rostova</span>
+                <span class="reviewer-title">Architectural Designer, Tokyo</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"PlanTiko's smart levitation pot is pure genius. My Bonsai tree floats effortlessly and gets even sunlight thanks to the gentle rotation."</p>
+            <div class="reviewer">
+              <div class="avatar">MK</div>
+              <div>
+                <span class="reviewer-name">Marcus Vance</span>
+                <span class="reviewer-title">Tech Founder, San Francisco</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card glass-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"The glassmorphism aesthetic of the site is gorgeous, but the product itself exceeds expectations. Ultra high quality and fast Zero-G delivery!"</p>
+            <div class="reviewer">
+              <div class="avatar">SL</div>
+              <div>
+                <span class="reviewer-name">Sophia Lin</span>
+                <span class="reviewer-title">Interior Stylist, London</span>
+              </div>
+            </div>
+          </div>
+        </div>
+  </main>
+
+  <!-- Dedicated Separate Customer Orders & Bookings Page View -->
+  <div id="customer-orders-page-view" class="section-padding container hidden" style="margin-top: 80px; min-height: 80vh;">
+    <div id="customer-orders-page-content">
+      <!-- Injected via renderCustomerOrdersPage() in app.js -->
+    </div>
+  </div>
+
+  <!-- Floating Shopping Cart Slide-Over Panel -->
+  <div id="cart-drawer" class="drawer-overlay hidden">
+    <div class="drawer glass-drawer">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <i data-lucide="shopping-bag"></i>
+          <h2>Your Zero-G Cart</h2>
+          <span id="drawer-cart-count" class="cart-pill-count">0 items</span>
+        </div>
+        <button id="cart-close" class="close-btn">&times;</button>
+      </div>
+
+      <div class="shipping-meter">
+        <div class="meter-text" id="meter-text">Add $99 more for Free Zero-G Delivery</div>
+        <div class="meter-bar"><div id="meter-progress" class="meter-fill" style="width: 35%;"></div></div>
+      </div>
+
+      <div id="cart-items" class="cart-items-list">
+        <!-- Cart Items Injected JS -->
+      </div>
+
+      <div class="drawer-footer">
+        <div class="promo-box">
+          <input type="text" id="promo-input" placeholder="Promo code (Try: PLANTIKO10)" />
+          <button id="promo-apply-btn" class="btn btn-secondary btn-sm">Apply</button>
+        </div>
+        <div id="promo-msg" class="promo-msg"></div>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Estimated Zero-G Shipping</span>
+            <span id="cart-shipping">$0.00</span>
+          </div>
+          <div class="summary-row discount-row hidden" id="discount-row">
+            <span>Discount (10%)</span>
+            <span id="cart-discount">-$0.00</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span id="cart-total" class="total-price">$0.00</span>
+          </div>
+        </div>
+
+        <button id="checkout-btn" class="btn btn-primary btn-block btn-glow">
+          <span>Proceed to Checkout</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer / Modal -->
+  <div id="wishlist-modal" class="drawer-overlay hidden">
+    <div class="drawer glass-drawer">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <i data-lucide="heart"></i>
+          <h2>Your Wishlist</h2>
+          <span id="drawer-wish-count" class="cart-pill-count">0 saved</span>
+        </div>
+        <button id="wishlist-close" class="close-btn">&times;</button>
+      </div>
+
+      <div id="wishlist-items" class="cart-items-list">
+        <!-- Wishlist Items Injected JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick View Product Modal -->
+  <div id="quickview-modal" class="modal-overlay hidden">
+    <div class="modal-card glass-card">
+      <button id="quickview-close" class="close-btn modal-close">&times;</button>
+      <div id="quickview-content" class="quickview-grid">
+        <!-- Quick view content injected JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- User Profile & Order Tracking Modal -->
+  <div id="profile-modal" class="modal-overlay hidden">
+    <div class="modal-card glass-card profile-card" style="max-width: 680px; max-height: 85vh; overflow-y: auto;">
+      <button id="profile-close" class="close-btn modal-close">&times;</button>
+      <div id="profile-modal-content">
+        <!-- Rendered dynamically via renderProfile() in app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Order Viewing & Details Modal -->
+  <div id="customer-orders-modal" class="modal-overlay hidden">
+    <div class="modal-card glass-card customer-orders-card" style="max-width: 760px; max-height: 88vh; overflow-y: auto;">
+      <button id="customer-orders-close" class="close-btn modal-close">&times;</button>
+      <div id="customer-orders-modal-content">
+        <!-- Rendered dynamically via renderCustomerOrders() in app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Checkout Modal (Address + UPI/Card/COD Payment Gateways) -->
+  <div id="checkout-modal" class="modal-overlay hidden">
+    <div class="modal-card glass-card checkout-card-lg">
+      <button id="checkout-close" class="close-btn modal-close">&times;</button>
+      
+      <!-- 1. Checkout Form View -->
+      <div id="checkout-form-view" class="checkout-grid-container">
+        <div class="checkout-main-form">
+          <div class="checkout-header">
+            <i data-lucide="shield-check" class="checkout-header-icon"></i>
+            <div>
+              <h2>Zero-G Secure Checkout</h2>
+              <p>Complete your delivery address and preferred payment method.</p>
+            </div>
+          </div>
+
+          <form id="checkout-form" onsubmit="event.preventDefault(); submitOrder();">
+            <!-- Step 1: Shipping Address -->
+            <div class="checkout-section">
+              <h3 class="checkout-section-title"><i data-lucide="map-pin"></i> 1. Delivery & Address</h3>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Full Name *</label>
+                  <input type="text" id="co-name" placeholder="e.g. Alex Rivera" required />
+                </div>
+                <div class="form-group">
+                  <label>Mobile Number *</label>
+                  <input type="tel" id="co-phone" placeholder="e.g. +91 98765 43210" required />
+                </div>
+                <div class="form-group span-2">
+                  <label>Street Address *</label>
+                  <input type="text" id="co-address" placeholder="Flat, Building, Street Name" required />
+                </div>
+                <div class="form-group">
+                  <label>City *</label>
+                  <input type="text" id="co-city" placeholder="e.g. Bangalore / New York" required />
+                </div>
+                <div class="form-group">
+                  <label>State & PIN Code *</label>
+                  <input type="text" id="co-zip" placeholder="e.g. KA - 560001" required />
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Payment Method Selector -->
+            <div class="checkout-section">
+              <h3 class="checkout-section-title"><i data-lucide="credit-card"></i> 2. Select Payment Method</h3>
+              <div class="payment-selector-tabs">
+                <button type="button" class="pay-tab active" data-method="upi">
+                  <i data-lucide="smartphone"></i>
+                  <span>UPI / QR</span>
+                </button>
+                <button type="button" class="pay-tab" data-method="card">
+                  <i data-lucide="credit-card"></i>
+                  <span>Card</span>
+                </button>
+                <button type="button" class="pay-tab" data-method="cod">
+                  <i data-lucide="truck"></i>
+                  <span>Cash on Delivery</span>
+                </button>
+              </div>
+
+              <!-- Payment Details Panels -->
+              <div class="payment-panel-wrapper">
+                <!-- UPI Panel -->
+                <div id="pay-panel-upi" class="pay-panel active">
+                  <p class="pay-panel-desc">Pay instantly using Google Pay, PhonePe, Paytm, or any UPI App.</p>
+                  <div class="form-group" style="margin-bottom: 14px;">
+                    <label>Enter VPA / UPI ID</label>
+                    <input type="text" id="co-upi-id" placeholder="username@upi (e.g. alex@okaxis)" />
+                  </div>
+                  <div class="qr-preview-box">
+                    <div class="qr-mock">
+                      <i data-lucide="qr-code"></i>
+                    </div>
+                    <div>
+                      <strong>Scan & Pay via Any UPI App</strong>
+                      <p>Instant Zero-G Payment Verification Active</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card Panel -->
+                <div id="pay-panel-card" class="pay-panel hidden">
+                  <div class="form-grid">
+                    <div class="form-group span-2">
+                      <label>Cardholder Name</label>
+                      <input type="text" id="co-card-name" placeholder="Name as on Card" />
+                    </div>
+                    <div class="form-group span-2">
+                      <label>Card Number</label>
+                      <input type="text" id="co-card-num" placeholder="4532 •••• •••• 8912" maxlength="19" />
+                    </div>
+                    <div class="form-group">
+                      <label>Expiry Date</label>
+                      <input type="text" id="co-card-exp" placeholder="MM/YY" maxlength="5" />
+                    </div>
+                    <div class="form-group">
+                      <label>CVV / CVC</label>
+                      <input type="password" id="co-card-cvv" placeholder="•••" maxlength="3" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- COD Panel -->
+                <div id="pay-panel-cod" class="pay-panel hidden">
+                  <div class="cod-box">
+                    <i data-lucide="coins" class="cod-icon"></i>
+                    <div>
+                      <strong>Cash on Delivery Eligible</strong>
+                      <p>Pay cash or UPI scan directly to our levitation parcel courier upon delivery.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-glow btn-lg" style="margin-top: 16px;">
+              <i data-lucide="lock"></i>
+              <span>Confirm & Pay Now</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Sidebar Summary -->
+        <div class="checkout-sidebar">
+          <h3>Order Summary</h3>
+          <div id="checkout-items-list" class="checkout-items-mini">
+            <!-- Injected via JS -->
+          </div>
+
+          <div class="checkout-totals">
+            <div class="c-row">
+              <span>Subtotal</span>
+              <span id="co-subtotal">$0.00</span>
+            </div>
+            <div class="c-row">
+              <span>Shipping</span>
+              <span id="co-shipping">FREE</span>
+            </div>
+            <div class="c-row hidden" id="co-discount-row">
+              <span>Discount (10%)</span>
+              <span id="co-discount">-$0.00</span>
+            </div>
+            <div class="c-row total-row">
+              <span>Total Payable</span>
+              <span id="co-total">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Order Confirmation View -->
+      <div class="checkout-success hidden" id="checkout-success-view">
+        <div class="success-icon-ring">
+          <i data-lucide="check-circle-2"></i>
+        </div>
+        <h2>Order Confirmed!</h2>
+        <p>Your zero-gravity botanical parcel is calibrated and undergoing magnetic transit preparation.</p>
+        <div class="order-number-box">Order Reference: <strong id="succ-order-ref">#PK-MAGLEV-9842</strong></div>
+        <div id="succ-order-details" class="succ-details-box">
+          <!-- Injected via JS -->
+        </div>
+        <div class="succ-actions">
+          <button id="checkout-track-btn" class="btn btn-primary btn-glow"><i data-lucide="package"></i> Track Order Details</button>
+          <button id="checkout-finish-btn" class="btn btn-secondary">Return to Gallery</button>
+          <button onclick="window.print()" class="btn btn-secondary"><i data-lucide="printer"></i> Print Receipt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. First-Entry Authentication Gate Modal -->
+  <div id="entry-gate-modal" class="modal-overlay hidden">
+    <div class="modal-card glass-card gate-card" style="max-width: 640px;">
+      <div class="gate-header">
+        <div class="logo-icon-lg">
+          <i data-lucide="sparkles"></i>
+        </div>
+        <h2>Welcome to Plantiko</h2>
+        <p>Futuristic Plantiko Botanical Marketplace</p>
+        <span class="gate-tag">Please select your access role to enter the application</span>
+      </div>
+
+      <div class="gate-role-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        <div class="gate-role-card">
+          <div class="gate-role-icon customer-icon">
+            <i data-lucide="shopping-bag"></i>
+          </div>
+          <h3>Customer / Buyer</h3>
+          <p>Browse levitating plants, manage wishlist, order via UPI/Card/COD & track live deliveries.</p>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px;">
+            <button class="btn btn-secondary btn-sm btn-block" onclick="selectGateRole('customer', 'login')">
+              <i data-lucide="log-in"></i> Customer Login
+            </button>
+            <button class="btn btn-outline-sm btn-block" style="border: 1px solid var(--glass-border); color: #fff; background: rgba(255,255,255,0.05);" onclick="selectGateRole('customer', 'register')">
+              <i data-lucide="user-plus"></i> Customer Registration
+            </button>
+          </div>
+        </div>
+
+        <div class="gate-role-card">
+          <div class="gate-role-icon gardener-icon">
+            <i data-lucide="sprout"></i>
+          </div>
+          <h3>Gardener / Admin</h3>
+          <p>Master Gardener portal: add plants with fixed rates ($), manage garden catalog & process orders.</p>
+          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 14px;">
+            <button class="btn btn-primary btn-sm btn-block btn-glow" onclick="selectGateRole('gardener', 'login')">
+              <i data-lucide="sprout"></i> Gardener Login
+            </button>
+            <button class="btn btn-outline-sm btn-block" style="border: 1px solid var(--primary-emerald); color: #34d399; background: rgba(52,211,153,0.1);" onclick="selectGateRole('gardener', 'register')">
+              <i data-lucide="user-plus"></i> Gardener Registration
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login / Register Modal -->
+  <div id="login-modal" class="modal-overlay hidden">
+    <div class="modal-card glass-card auth-card">
+      <button id="login-close" class="close-btn modal-close">&times;</button>
+      
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab {% if active_tab != 'register' %}active{% endif %}" id="auth-tab-login" onclick="openAuthTab('login'); return false;">Sign In</button>
+        <button type="button" class="auth-tab {% if active_tab == 'register' %}active{% endif %}" id="auth-tab-register" onclick="openAuthTab('register'); return false;">Register</button>
+      </div>
+
+      {% if messages %}
+        <div class="django-messages-container" style="margin-top: 12px; margin-bottom: 4px;">
+          {% for message in messages %}
+            <div class="form-error-banner {% if message.tags == 'success' %}success-banner{% endif %}" style="display: block; {% if message.tags == 'success' %}background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.5); color: #34d399;{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- Login Panel -->
+      <div id="auth-panel-login" class="auth-panel {% if active_tab == 'register' %}hidden{% endif %}">
+        <div class="auth-header">
+          <h3>Welcome Back</h3>
+          <p>Access your levitation plant fleet, orders & garden workspace.</p>
+        </div>
+
+        <form id="login-form" action="{% url 'login' %}" method="POST" onsubmit="event.preventDefault(); handleLoginSubmit();">
+          {% csrf_token %}
+          <div id="err-login-general" class="form-error-banner {% if not login_general_error %}hidden{% endif %}">{% if login_general_error %}{{ login_general_error }}{% endif %}</div>
+
+          <div class="form-group">
+            <label for="login-email">Email Address / Username</label>
+            <input type="text" id="login-email" name="login_email" placeholder="Enter your email or username" required />
+            <div id="err-login-email" class="field-error-msg">{% if login_field_errors.email %}{{ login_field_errors.email.0 }}{% endif %}</div>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="login_password" placeholder="Enter your password" required />
+            <div id="err-login-password" class="field-error-msg">{% if login_field_errors.password %}{{ login_field_errors.password.0 }}{% endif %}</div>
+          </div>
+
+          <div class="form-group">
+            <label for="login-role">Account Access Role</label>
+            <select id="login-role" name="login_role" class="glass-select full-w">
+              <option value="customer">🛒 Customer Login</option>
+              <option value="gardener">🌿 Gardener Login</option>
+            </select>
+            <div id="err-login-role" class="field-error-msg"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-glow">Sign In to PlanTiko</button>
+          
+          <div class="auth-switch-prompt" style="margin-top: 16px; text-align: center; font-size: 0.88rem; color: var(--text-muted);">
+            Don't have an account? 
+            <button type="button" id="register-link" style="background: none; border: none; padding: 0; color: #34d399; font-weight: 600; text-decoration: underline; margin-left: 4px; cursor: pointer;" onclick="openAuthTab('register')">Register here</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Register Panel -->
+      <div id="auth-panel-register" class="auth-panel {% if active_tab != 'register' %}hidden{% endif %}">
+        <div class="auth-header">
+          <h3>Create Account</h3>
+          <p>Join the PlanTiko Zero-G Botanical Marketplace.</p>
+        </div>
+
+        <form id="register-form" action="{% url 'register' %}" method="POST" onsubmit="event.preventDefault(); handleRegisterSubmit();">
+          {% csrf_token %}
+          <div id="err-reg-general" class="form-error-banner {% if not reg_general_error %}hidden{% endif %}">{% if reg_general_error %}{{ reg_general_error }}{% endif %}</div>
+
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" name="name" placeholder="Alex Rivera" required />
+            <div id="err-reg-name" class="field-error-msg">{% if reg_field_errors.name %}{{ reg_field_errors.name.0 }}{% endif %}</div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" name="email" placeholder="alex@plantiko.com" required />
+            <div id="err-reg-email" class="field-error-msg">{% if reg_field_errors.email %}{{ reg_field_errors.email.0 }}{% endif %}</div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-phone">Phone Number</label>
+            <input type="tel" id="reg-phone" name="phone" placeholder="+1 (555) 019-2834" required />
+            <div id="err-reg-phone" class="field-error-msg">{% if reg_field_errors.phone %}{{ reg_field_errors.phone.0 }}{% endif %}</div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-role">User Role</label>
+            <select id="reg-role" name="role" class="glass-select full-w">
+              <option value="customer">Customer / Buyer</option>
+              <option value="gardener">Gardener / Plant Seller</option>
+            </select>
+            <div id="err-reg-role" class="field-error-msg">{% if reg_field_errors.role %}{{ reg_field_errors.role.0 }}{% endif %}</div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" name="password" placeholder="••••••••" required />
+            <div id="err-reg-password" class="field-error-msg">{% if reg_field_errors.password %}{{ reg_field_errors.password.0 }}{% endif %}</div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-confirm-password">Confirm Password</label>
+            <input type="password" id="reg-confirm-password" name="confirm_password" placeholder="••••••••" required />
+            <div id="err-reg-confirm-password" class="field-error-msg">{% if reg_field_errors.confirm_password %}{{ reg_field_errors.confirm_password.0 }}{% endif %}</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-glow">Create Account</button>
+          
+          <div class="auth-switch-prompt" style="margin-top: 16px; text-align: center; font-size: 0.88rem; color: var(--text-muted);">
+            Already have an account? 
+            <button type="button" id="login-link" style="background: none; border: none; padding: 0; color: #34d399; font-weight: 600; text-decoration: underline; margin-left: 4px; cursor: pointer;" onclick="openAuthTab('login')">Sign In here</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gardener Portal Modal -->
+  <div id="gardener-modal" class="modal-overlay hidden">
+    <div class="modal-card glass-card gardener-card">
+      <button id="gardener-close" class="close-btn modal-close">&times;</button>
+
+      <div class="admin-header">
+        <div class="admin-brand">
+          <i data-lucide="sprout" class="admin-logo-icon" style="color: #34d399;"></i>
+          <div>
+            <h2>Gardener Portal Workspace</h2>
+            <p>List Plants, Fix Rates ($), Accept Customer Orders & Manage Garden Inventory</p>
+          </div>
+        </div>
+        <span class="gardener-badge" id="gardener-active-badge">Master Gardener Active</span>
+      </div>
+
+      <!-- Quick Metrics Grid -->
+      <div class="admin-metrics-grid">
+        <div class="admin-metric-card">
+          <span class="m-lbl">My Garden</span>
+          <span class="m-val" id="gard-stat-garden" style="font-size: 1.1rem;">Zen Garden</span>
+        </div>
+        <div class="admin-metric-card">
+          <span class="m-lbl">Listed Plants</span>
+          <span class="m-val" id="gard-stat-plants">4</span>
+        </div>
+        <div class="admin-metric-card">
+          <span class="m-lbl">Pending Orders</span>
+          <span class="m-val" id="gard-stat-pending" style="color: #fbbf24;">2</span>
+        </div>
+        <div class="admin-metric-card">
+          <span class="m-lbl">My Earnings</span>
+          <span class="m-val" id="gard-stat-earnings">$876.00</span>
+        </div>
+      </div>
+
+      <!-- Gardener Nav Tabs -->
+      <div class="admin-nav-tabs">
+        <button class="gardener-tab active" data-tab="orders"><i data-lucide="package"></i> Customer Orders <span id="gardener-active-count" class="badge-sm" style="background: rgba(245,158,11,0.25); color: #fbbf24; margin-left: 4px; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; border: 1px solid rgba(245,158,11,0.4);">0</span></button>
+        <button class="gardener-tab" data-tab="delivered-orders"><i data-lucide="check-circle-2"></i> Delivered Page <span id="gardener-delivered-count" class="badge-sm" style="background: rgba(16,185,129,0.25); color: #34d399; margin-left: 4px; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; border: 1px solid rgba(16,185,129,0.4);">0</span></button>
+        <button class="gardener-tab" data-tab="add-plant"><i data-lucide="plus-circle"></i> Add Plant & Fix Rate</button>
+        <button class="gardener-tab" data-tab="inventory"><i data-lucide="box"></i> My Garden Catalog</button>
+      </div>
+
+      <div class="admin-content-box">
+        <!-- 1. Gardener Active Orders Panel -->
+        <div id="gardener-panel-orders" class="gardener-panel active">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="clock" style="color: #fbbf24; width: 18px; height: 18px;"></i>
+              <h3 style="font-size: 1.05rem; color: #fff; margin: 0;">Active Customer Orders</h3>
+            </div>
+            <span style="font-size: 0.82rem; color: var(--text-muted);">
+              Marking an order as <strong>Delivered</strong> moves it to the <strong>Delivered Page</strong> & updates Customer Page to <strong>Previously Booked</strong>.
+            </span>
+          </div>
+          <div id="gardener-orders-list">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- 1B. Gardener Delivered Orders Panel -->
+        <div id="gardener-panel-delivered-orders" class="gardener-panel hidden">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="check-circle-2" style="color: #34d399; width: 18px; height: 18px;"></i>
+              <h3 style="font-size: 1.05rem; color: #fff; margin: 0;">Delivered Orders Page</h3>
+            </div>
+            <span style="font-size: 0.82rem; color: #34d399; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+              <span style="width: 8px; height: 8px; background: #34d399; border-radius: 50%; display: inline-block;"></span> Synced Live with Customer Portal
+            </span>
+          </div>
+          <div id="gardener-delivered-orders-list">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- 2. Add Plant & Fix Rate Panel -->
+        <div id="gardener-panel-add-plant" class="gardener-panel hidden">
+          <form id="gardener-add-plant-form" onsubmit="event.preventDefault(); handleGardenerAddPlant();">
+            <div class="form-grid">
+              <div class="form-group span-2">
+                <label>Plant Name *</label>
+                <input type="text" id="g-p-name" placeholder="e.g. Floating Emerald Fern" required />
+              </div>
+              <div class="form-group">
+                <label>Assign to Garden *</label>
+                <select id="g-p-garden" class="glass-select" required>
+                  <!-- Injected via JS -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Category *</label>
+                <select id="g-p-category" class="glass-select">
+                  <option value="indoor">Indoor Plants</option>
+                  <option value="succulents">Succulents</option>
+                  <option value="flowering">Flowering Plants</option>
+                  <option value="outdoor">Outdoor & Bonsai</option>
+                  <option value="pots">Smart Pots & Bases</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Fix Unit Rate / Price ($) *</label>
+                <input type="number" step="0.01" id="g-p-price" placeholder="149.00" required />
+              </div>
+              <div class="form-group">
+                <label>Stock Quantity *</label>
+                <input type="number" id="g-p-stock" value="10" min="0" placeholder="10" required />
+              </div>
+              <div class="form-group">
+                <label>Feature Badge Tag</label>
+                <input type="text" id="g-p-badge" placeholder="e.g. Organic MagLev" />
+              </div>
+              <div class="form-group">
+                <label>Image Model</label>
+                <select id="g-p-image" class="glass-select">
+                  <option value="assets/monstera.png">Monstera Deliciosa</option>
+                  <option value="assets/succulent.png">Echeveria Succulent</option>
+                  <option value="assets/orchid.png">Ethereal Orchid</option>
+                  <option value="assets/bonsai.png">Juniper Bonsai</option>
+                  <option value="assets/smart_pot.png">Smart Ceramic Base</option>
+                </select>
+              </div>
+              <div class="form-group span-2">
+                <label>Gardener Description & Care Notes</label>
+                <textarea id="g-p-desc" rows="3" class="glass-textarea" placeholder="Describe soil mix, magnetic base requirements, hydration schedules..."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-glow" style="margin-top: 16px;">
+              <i data-lucide="plus"></i> Add Plant & Fix Rate
+            </button>
+          </form>
+        </div>
+
+        <!-- 3. My Garden Inventory Panel -->
+        <div id="gardener-panel-inventory" class="gardener-panel hidden">
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Plant</th>
+                  <th>Garden</th>
+                  <th>Fixed Rate ($)</th>
+                  <th>Stock Quantity</th>
+                  <th>Badge</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="gardener-inventory-table-body">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin popup modal removed in favor of dedicated standalone admin page view below -->
+
+  <!-- Demo Video Modal -->
+  <div id="video-modal" class="modal-overlay hidden">
+    <div class="modal-card glass-card video-card">
+      <button id="video-close" class="close-btn modal-close">&times;</button>
+      <div class="video-container">
+        <div class="demo-animation-box">
+          <div class="pulse-ring"></div>
+          <i data-lucide="sparkles" class="demo-icon"></i>
+          <h3>Zero-Gravity Levitation Engine Simulation</h3>
+          <p>440Hz Bio-magnetic stabilization in active pulse mode.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <a href="#" class="logo">
+            <div class="logo-icon"><i data-lucide="sparkles"></i></div>
+            <span class="logo-text">Plan<span class="highlight">Tiko</span></span>
+          </a>
+          <p class="footer-desc">Pioneering the future of living decor with magnetic Plantiko plants, smart eco-bases, and automated botanical care systems.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Enter email for Zero-G drops..." id="newsletter-input" />
+            <button id="newsletter-btn" class="btn btn-primary">Join</button>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#shop">Indoor Levitating Plants</a></li>
+            <li><a href="#shop">Succulents & Terrariums</a></li>
+            <li><a href="#shop">Smart Magnetic Bases</a></li>
+            <li><a href="#shop">Bio-Nutritional Mists</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Technology</h4>
+          <ul>
+            <li><a href="#tech">MagLev Bio-Rings</a></li>
+            <li><a href="#tech">Wireless Induction</a></li>
+            <li><a href="#care-guide">Plant Finder Assistant</a></li>
+            <li><a href="#tech">Zero-G Shipping</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support & Contact</h4>
+          <ul>
+            <li><a href="#">Help & FAQs</a></li>
+            <li><a href="#">Levitation Calibration Guide</a></li>
+            <li><a href="#">Warranty & Guarantee</a></li>
+            <li><a href="#">support@plantiko.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Plantiko Inc. All rights reserved. Designed with Plantiko Elegance.</p>
+        <button id="back-to-top" class="back-to-top-btn" title="Levitate to Top">
+          <i data-lucide="arrow-up"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+  </div><!-- End #customer-view -->
+
+  <!-- Dedicated Gardener Standalone Page View -->
+  <div id="admin-standalone-view" class="admin-standalone-container hidden">
+    <div class="container">
+      <div class="admin-header-standalone glass-card">
+        <div class="admin-brand">
+          <i data-lucide="sprout" class="admin-logo-icon" style="color: #34d399;"></i>
+          <div>
+            <h2>Plantiko Gardener Portal</h2>
+            <p>Master Gardener Workspace: Customer Orders, Status Updates, Catalog & Fixed Rates, Revenue Analytics & Accounts</p>
+          </div>
+        </div>
+        <div class="admin-status-pill">
+          <span class="gardener-badge" style="background: linear-gradient(135deg, #059669, #10b981); color: #fff;">Master Gardener Active</span>
+          <button type="button" class="btn btn-secondary btn-xs" onclick="logoutUser()">
+            <i data-lucide="log-out" style="width: 14px; height: 14px; margin-right: 4px;"></i> Exit Portal
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Grid -->
+      <div class="admin-metrics-grid">
+        <div class="admin-metric-card">
+          <span class="m-lbl">Primary Garden</span>
+          <span class="m-val" id="adm-stat-garden-name" style="font-size: 1.05rem; color: #a7f3d0;">Plantiko Bio-Garden</span>
+        </div>
+        <div class="admin-metric-card">
+          <span class="m-lbl">Catalog Plants</span>
+          <span class="m-val" id="adm-stat-products">5</span>
+        </div>
+        <div class="admin-metric-card">
+          <span class="m-lbl">Active Customer Orders</span>
+          <span class="m-val" id="adm-stat-active-orders" style="color: #fbbf24;">0</span>
+        </div>
+        <div class="admin-metric-card">
+          <span class="m-lbl">Total Garden Revenue</span>
+          <span class="m-val" id="adm-stat-revenue" style="color: var(--primary-emerald);">$1,450.00</span>
+        </div>
+      </div>
+
+      <!-- Gardener Nav Tabs -->
+      <div class="admin-nav-tabs">
+        <button class="admin-tab active" data-tab="orders">
+          <i data-lucide="package"></i> Customer Orders <span id="adm-active-orders-count" class="badge-sm" style="background: rgba(245,158,11,0.25); color: #fbbf24; margin-left: 4px; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; border: 1px solid rgba(245,158,11,0.4);">0</span>
+        </button>
+        <button class="admin-tab" data-tab="delivered-orders">
+          <i data-lucide="check-circle-2"></i> Delivered Page <span id="adm-delivered-orders-count" class="badge-sm" style="background: rgba(16,185,129,0.25); color: #34d399; margin-left: 4px; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; border: 1px solid rgba(16,185,129,0.4);">0</span>
+        </button>
+        <button class="admin-tab" data-tab="products">
+          <i data-lucide="box"></i> Plant Catalog & Inventory
+        </button>
+        <button class="admin-tab" data-tab="add-plant">
+          <i data-lucide="plus-circle"></i> Add Plant & Fix Rate
+        </button>
+        <button class="admin-tab" data-tab="revenue">
+          <i data-lucide="trending-up"></i> Revenue & Sales
+        </button>
+        <button class="admin-tab" data-tab="users">
+          <i data-lucide="users"></i> User Accounts
+        </button>
+        <button class="admin-tab" data-tab="settings">
+          <i data-lucide="settings"></i> Garden Profile
+        </button>
+      </div>
+
+      <!-- Unified Tab Panels Container -->
+      <div class="admin-content-box glass-card" style="padding: 24px;">
+
+        <!-- 1. Customer Active Orders Panel -->
+        <div id="admin-panel-orders" class="admin-panel active">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="clock" style="color: #fbbf24; width: 18px; height: 18px;"></i>
+              <h3 style="font-size: 1.05rem; color: #fff; margin: 0;">Active Customer Orders</h3>
+            </div>
+            <span style="font-size: 0.82rem; color: var(--text-muted);">
+              Marking an order as <strong>Delivered</strong> automatically moves it to the <strong>Delivered Page</strong> & updates Customer Page to <strong>Previously Booked</strong>.
+            </span>
+          </div>
+          <div id="admin-orders-list">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- 2. Delivered Orders Panel -->
+        <div id="admin-panel-delivered-orders" class="admin-panel hidden">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="check-circle-2" style="color: #34d399; width: 18px; height: 18px;"></i>
+              <h3 style="font-size: 1.05rem; color: #fff; margin: 0;">Delivered Orders History</h3>
+            </div>
+            <span style="font-size: 0.82rem; color: #34d399; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+              <span style="width: 8px; height: 8px; background: #34d399; border-radius: 50%; display: inline-block;"></span> Synced Live with Customer Portal
+            </span>
+          </div>
+          <div id="admin-delivered-orders-list">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- 3. Products Catalog Panel -->
+        <div id="admin-panel-products" class="admin-panel hidden">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h3 style="font-size: 1.05rem; color: #fff; margin: 0;">Plantiko Bio-Garden Catalog & Stock Inventory</h3>
+            <button class="btn btn-primary btn-xs btn-glow" onclick="switchAdminTab('add-plant')">
+              <i data-lucide="plus"></i> Add New Plant
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Plant Item</th>
+                  <th>Category</th>
+                  <th>Fixed Rate ($)</th>
+                  <th>Stock Quantity</th>
+                  <th>Badge Tag</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-table-body">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. Add Plant & Fix Rate Panel -->
+        <div id="admin-panel-add-plant" class="admin-panel hidden">
+          <h3 style="font-size: 1.05rem; color: #fff; margin-bottom: 16px;">Add New Plant & Fix Unit Rate</h3>
+          <form id="standalone-gardener-add-plant-form" onsubmit="event.preventDefault(); handleGardenerAddPlant();">
+            <div class="form-grid">
+              <div class="form-group span-2">
+                <label>Plant Name *</label>
+                <input type="text" id="g-p-name-s" placeholder="e.g. Floating Emerald Fern" required />
+              </div>
+              <div class="form-group">
+                <label>Category *</label>
+                <select id="g-p-category-s" class="glass-select">
+                  <option value="indoor">Indoor Plants</option>
+                  <option value="succulents">Succulents</option>
+                  <option value="flowering">Flowering Plants</option>
+                  <option value="outdoor">Outdoor & Bonsai</option>
+                  <option value="pots">Smart Pots & Bases</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Fix Unit Rate / Price ($) *</label>
+                <input type="number" step="0.01" id="g-p-price-s" placeholder="149.00" required />
+              </div>
+              <div class="form-group">
+                <label>Stock Quantity *</label>
+                <input type="number" id="g-p-stock-s" value="10" min="0" placeholder="10" required />
+              </div>
+              <div class="form-group">
+                <label>Feature Badge Tag</label>
+                <input type="text" id="g-p-badge-s" placeholder="e.g. Organic MagLev" />
+              </div>
+              <div class="form-group">
+                <label>Image Model</label>
+                <select id="g-p-image-s" class="glass-select">
+                  <option value="assets/monstera.png">Monstera Deliciosa</option>
+                  <option value="assets/succulent.png">Echeveria Succulent</option>
+                  <option value="assets/orchid.png">Ethereal Orchid</option>
+                  <option value="assets/bonsai.png">Juniper Bonsai</option>
+                  <option value="assets/smart_pot.png">Smart Ceramic Base</option>
+                </select>
+              </div>
+              <div class="form-group span-2">
+                <label>Gardener Description & Care Notes</label>
+                <textarea id="g-p-desc-s" rows="3" class="glass-textarea" placeholder="Describe soil mix, magnetic base requirements, hydration schedules..."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-glow" style="margin-top: 16px;">
+              <i data-lucide="plus"></i> Add Plant to Catalog & Fix Rate
+            </button>
+          </form>
+        </div>
+
+        <!-- 5. Revenue & Sales Panel -->
+        <div id="admin-panel-revenue" class="admin-panel hidden">
+          <div style="margin-bottom: 16px;">
+            <h3 style="font-size: 1.05rem; color: #fff; margin-bottom: 4px;">Garden Sales & Financial Overview</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Real-time performance analytics calculated directly from database orders and inventory.</p>
+          </div>
+
+          <!-- Financial Breakdown Cards -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px;">
+            <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-md); padding: 16px;">
+              <div style="font-size: 0.8rem; color: #a7f3d0; font-weight: 600;">DELIVERED REVENUE</div>
+              <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary-emerald); margin-top: 4px;" id="rev-card-delivered">$0.00</div>
+            </div>
+            <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: var(--radius-md); padding: 16px;">
+              <div style="font-size: 0.8rem; color: #fde68a; font-weight: 600;">PENDING ORDERS REVENUE</div>
+              <div style="font-size: 1.5rem; font-weight: 800; color: #fbbf24; margin-top: 4px;" id="rev-card-pending">$0.00</div>
+            </div>
+            <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: var(--radius-md); padding: 16px;">
+              <div style="font-size: 0.8rem; color: #bfdbfe; font-weight: 600;">LISTED INVENTORY VALUE</div>
+              <div style="font-size: 1.5rem; font-weight: 800; color: #60a5fa; margin-top: 4px;" id="rev-card-stockval">$0.00</div>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Garden</th>
+                  <th>Master Gardener</th>
+                  <th>Location Grid</th>
+                  <th>Listed Plants</th>
+                  <th>Total Garden Sales ($)</th>
+                </tr>
+              </thead>
+              <tbody id="admin-revenue-table-body">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6. User Accounts Panel -->
+        <div id="admin-panel-users" class="admin-panel hidden">
+          <div style="margin-bottom: 24px;">
+            <h3 style="font-size: 1.05rem; color: #fff; margin-bottom: 12px;">Registered Platform Accounts</h3>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Account Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Bio-Points</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-table-body">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Gardener User Account Settings Form -->
+          <div style="border-top: 1px solid var(--glass-border); padding-top: 20px; margin-top: 20px;">
+            <h3 style="font-size: 1.05rem; color: #fff; margin-bottom: 4px;">My Gardener Account Profile</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">Update your login credentials and profile details saved in the database.</p>
+            <form id="gardener-profile-form" onsubmit="event.preventDefault(); handleSaveGardenerProfile();">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Full Name *</label>
+                  <input type="text" id="g-prof-name" placeholder="Master Kenji" required />
+                </div>
+                <div class="form-group">
+                  <label>Email Address *</label>
+                  <input type="email" id="g-prof-email" placeholder="admin@plantiko.in" required />
+                </div>
+                <div class="form-group">
+                  <label>Username (Login ID)</label>
+                  <input type="text" id="g-prof-username" readonly disabled style="opacity: 0.7; cursor: not-allowed;" />
+                </div>
+                <div class="form-group">
+                  <label>New Password (leave blank to keep current)</label>
+                  <input type="password" id="g-prof-password" placeholder="••••••••" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-glow" style="margin-top: 16px;">
+                <i data-lucide="user-check"></i> Update Gardener Account Profile
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- 7. Garden Profile Settings Panel -->
+        <div id="admin-panel-settings" class="admin-panel hidden">
+          <h3 style="font-size: 1.05rem; color: #fff; margin-bottom: 16px;">Plantiko Garden Profile & Settings</h3>
+          <form id="garden-settings-form" onsubmit="event.preventDefault(); handleSaveGardenSettings();">
+            <div class="form-grid">
+              <div class="form-group span-2">
+                <label>Garden Name *</label>
+                <input type="text" id="g-setting-name" value="Plantiko Bio-Garden" required />
+              </div>
+              <div class="form-group">
+                <label>Master Gardener Name *</label>
+                <input type="text" id="g-setting-owner" value="Master Kenji" required />
+              </div>
+              <div class="form-group">
+                <label>Location / Bio-Dome Sector *</label>
+                <input type="text" id="g-setting-location" value="Kyoto Bio-Dome, Central Grid" required />
+              </div>
+              <div class="form-group span-2">
+                <label>Botanical Specialty</label>
+                <input type="text" id="g-setting-specialty" value="Zero-G Botanicals, Bonsai & Levitating Foliage" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-glow" style="margin-top: 16px;">
+              <i data-lucide="save"></i> Save Garden Profile Settings
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="{% static 'plantiko_app/js/app.js' %}"></script>
+</body>
+</html>
+
