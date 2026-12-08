@@ -11,126 +11,142 @@ const PRODUCTS = [
     price: 189.00,
     rating: 4.98,
     reviewsCount: 142,
-    image: 'assets/monstera.png',
+    image: 'https://m.media-amazon.com/images/I/61RSHZPZ30L._AC_UF1000,1000_QL80_.jpg',
     badge: 'Zero-G MagLev',
     light: 'bright',
     water: 'auto',
     pet: 'any',
     dimensions: '35cm x 35cm x 45cm',
     levitationStability: '99.9% Quantum Lock',
-    description: 'The iconic Swiss Cheese plant engineered with neodymium magnetic core. Features 360-degree floating rotation and automated micro-misting.'
+    description: 'The iconic Swiss Cheese plant engineered with micro-repulsion magnets for continuous mid-air levitation.',
+    isActive: true,
+    status: 'active'
   },
   {
     id: 'pk-succulent-02',
-    name: 'Levitating Echeveria Prism',
+    name: 'Zero-Gravity Echeveria Duo',
     category: 'succulents',
     price: 89.00,
     rating: 4.92,
     reviewsCount: 88,
-    image: 'assets/succulent.png',
+    image: 'https://i.etsystatic.com/30799278/r/il/69ff4e/5871733852/il_570xN.5871733852_ctko.jpg',
     badge: 'Pet Safe',
     light: 'direct',
     water: 'monthly',
     pet: 'safe',
-    dimensions: '18cm x 18cm x 22cm',
-    levitationStability: '99.8% Lock',
-    description: 'Rare pastel violet Echeveria suspended inside a geometric glass terrarium with glowing mint status ring. Ultra low maintenance.'
+    dimensions: '18cm x 18cm x 15cm',
+    levitationStability: '99.8% Quantum Lock',
+    description: 'Symmetrical geometric rosettes floating over an obsidian matte base. Drought-tolerant and pet-friendly.',
+    isActive: true,
+    status: 'active'
   },
   {
     id: 'pk-orchid-03',
-    name: 'Ethereal Moonlit Orchid',
+    name: 'Orbital Phalaenopsis Orchid',
     category: 'flowering',
     price: 149.00,
     rating: 4.95,
     reviewsCount: 110,
-    image: 'assets/orchid.png',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqrBy6FpHjVdDHNe8jieNvip6lpJ3Pex52kiJ6IqgNIH7-fImJ-WmbYNk&s=10',
     badge: 'Zero-G MagLev',
     light: 'bright',
     water: 'weekly',
     pet: 'safe',
     dimensions: '25cm x 25cm x 40cm',
-    levitationStability: '100% Lock',
-    description: 'Luminescent white orchid species suspended over a brushed obsidian base with ambient glowing pollen aura misting.'
+    levitationStability: '99.9% Quantum Lock',
+    description: 'Delicate cascading violet orchids suspended in perpetual balance. Includes automated misting base.',
+    isActive: true,
+    status: 'active'
   },
   {
     id: 'pk-bonsai-04',
-    name: 'Plantiko Juniper Bonsai',
-    category: 'outdoor',
+    name: 'Kyoto Juniper Anti-Grav Bonsai',
+    category: 'bonsai',
     price: 229.00,
     rating: 4.99,
     reviewsCount: 204,
-    image: 'assets/bonsai.png',
+    image: 'https://i.etsystatic.com/36859502/r/il/bd4ec9/4351712661/il_fullxfull.4351712661_h1tq.jpg',
     badge: 'Masterpiece',
     light: 'bright',
     water: 'weekly',
-    pet: 'safe',
-    dimensions: '40cm x 40cm x 38cm',
-    levitationStability: '99.9% Lock',
-    description: '50-year sculpted Japanese Juniper floating smoothly above a Zen magnetic pedestal. Enhances mental clarity and room acoustics.'
+    pet: 'any',
+    dimensions: '30cm x 30cm x 35cm',
+    levitationStability: '99.99% Quantum Lock',
+    description: '25-year cultured Japanese juniper trained over natural lava rock, floating effortlessly in peaceful 360-degree rotation.',
+    isActive: true,
+    status: 'active'
   },
   {
     id: 'pk-smartpot-05',
-    name: 'MagLev Smart Ceramic Base',
-    category: 'pots',
+    name: 'Money Plant',
+    category: 'indoor',
     price: 119.00,
     rating: 4.88,
     reviewsCount: 76,
-    image: 'assets/smart_pot.png',
+    image: 'https://i.pinimg.com/736x/4a/0b/9c/4a0b9c53067b00ff072e6d4abc0a27d3.jpg',
     badge: 'Smart Hydration',
     light: 'low',
     water: 'auto',
     pet: 'safe',
-    dimensions: '22cm x 22cm x 12cm',
-    levitationStability: '100% Lock',
-    description: 'Universal magnetic floating base with digital moisture display screen, wireless induction charging, and customizable RGB glow strip.'
+    dimensions: '22cm x 22cm x 8cm',
+    levitationStability: 'Universal Base',
+    description: 'Proprietary levitation platform with wireless inductive soil charging and real-time biometric nutrient tracking.',
+    isActive: true,
+    status: 'active'
   },
   {
-    id: 'pk-calathea-06',
-    name: 'Zero-G Peacock Calathea',
-    category: 'indoor',
-    price: 135.00,
-    rating: 4.90,
-    reviewsCount: 64,
-    image: 'assets/monstera.png',
-    badge: 'Pet Safe',
-    light: 'low',
-    water: 'weekly',
-    pet: 'safe',
-    dimensions: '28cm x 28cm x 35cm',
-    levitationStability: '99.7% Lock',
-    description: 'Striking patterned leaves that fold gently at dusk. Includes built-in bio-sensory light meter and gentle floating rotation.'
-  },
-  {
-    id: 'pk-pothos-07',
-    name: 'Levitating Neon Pothos',
-    category: 'indoor',
-    price: 79.00,
-    rating: 4.86,
-    reviewsCount: 95,
-    image: 'assets/succulent.png',
-    badge: 'Easy Care',
-    light: 'low',
-    water: 'weekly',
-    pet: 'any',
-    dimensions: '20cm x 20cm x 25cm',
-    levitationStability: '99.8% Lock',
-    description: 'Vibrant chartreuse trailing vines floating gracefully. Extremely resilient species thriving under artificial office lighting.'
-  },
-  {
-    id: 'pk-mist-08',
-    name: 'Bio-Nutritional Ionic Mist (500ml)',
-    category: 'accessories',
-    price: 29.00,
-    rating: 4.94,
-    reviewsCount: 310,
-    image: 'assets/smart_pot.png',
-    badge: 'Bio-Formula',
+    id: 'pk-mist-06',
+    name: 'Bio-Nutrient Levitating Mist',
+    category: 'care',
+    price: 34.00,
+    rating: 4.85,
+    reviewsCount: 52,
+    image: 'assets/mist_spray.png',
+    badge: 'FloraCare',
     light: 'low',
     water: 'auto',
     pet: 'safe',
     dimensions: '8cm x 8cm x 20cm',
     levitationStability: 'N/A',
-    description: 'Enriched mist infused with trace ocean minerals, nitrogen, and foliage shine boosters for levitating plant health.'
+    description: 'Enriched mist infused with trace ocean minerals, nitrogen, and foliage shine boosters for levitating plant health.',
+    isActive: true,
+    status: 'active'
+  },
+  {
+    id: 'pk-gardener-bonsai-99',
+    name: 'Chinise Bot Plant',
+    category: 'indoor',
+    price: 299.00,
+    rating: 5.0,
+    reviewsCount: 0,
+    image: 'https://plantorbit.com/cdn/shop/files/Chinese_Bot_Plant.webp?v=1786351365',
+    badge: 'Gardener Selection',
+    light: 'bright',
+    water: 'auto',
+    pet: 'any',
+    dimensions: '30cm x 30cm',
+    levitationStability: '99.9% Lock',
+    description: 'Hand-sculpted zero-gravity Chinese Bot Plant (Chinise Bot Plant) with bio-magnetic levitation pedestal.',
+    isActive: true,
+    status: 'active'
+  },
+  {
+    id: 'pk-rubber-07',
+    name: 'Rubber Plant',
+    category: 'indoor',
+    price: 279.50,
+    rating: 5.0,
+    reviewsCount: 0,
+    image: 'https://cdn.commmerce.com/uploads/pasumai-thottakalai-1/productImages/full/17113815426908rubber-plant-tall-inntinn-in-1-26730300965021.jpg',
+    badge: 'MagLev Deluxe',
+    light: 'bright',
+    water: 'auto',
+    pet: 'any',
+    dimensions: '30cm x 30cm',
+    levitationStability: '99.9% Lock',
+    description: 'Premium zero-gravity Rubber Plant floating smoothly above a Zen pedestal.',
+    isActive: true,
+    status: 'active'
   }
 ];
 
@@ -156,7 +172,10 @@ let state = {
   sortBy: 'featured',
   searchQuery: '',
   appliedPromo: null,
-  paymentMethod: 'upi'
+  paymentMethod: 'upi',
+  gardenerPlantFilter: 'all',
+  adminPlantFilter: 'all',
+  pendingDeactivateId: null
 };
 
 function getStatusTagClass(status) {
@@ -217,6 +236,8 @@ const profileClose = document.getElementById('profile-close');
 
 const loginNavBtn = document.getElementById('login-nav-btn');
 const logoutNavBtn = document.getElementById('logout-nav-btn');
+const navLogoutBtn = document.getElementById('nav-logout-btn');
+const authActiveUserCard = document.getElementById('auth-active-user-card');
 const userNavLabel = document.getElementById('user-nav-label');
 const navGardenerLink = document.getElementById('nav-gardener-link');
 const navAdminLink = document.getElementById('nav-admin-link');
@@ -277,6 +298,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initParallaxEffect();
   initQuizLogic();
   setupEventListeners();
+  handleInitialUrlNavigation();
 
   if (window.lucide) {
     window.lucide.createIcons();
@@ -445,24 +467,91 @@ function initParticlesCanvas() {
   animate();
 }
 
+// --- Category & Sort Helpers ---
+function matchesCategory(productCategory, selectedCategory) {
+  if (!selectedCategory || selectedCategory === 'all') return true;
+  const prodCat = (productCategory || '').toLowerCase().trim();
+  const selCat = selectedCategory.toLowerCase().trim();
+
+  if (prodCat === selCat) return true;
+
+  // Outdoor & Bonsai synonyms
+  if ((selCat === 'outdoor' || selCat === 'bonsai') && (prodCat === 'outdoor' || prodCat === 'bonsai')) {
+    return true;
+  }
+
+  // Care & Accessories synonyms
+  if ((selCat === 'accessories' || selCat === 'care') && (prodCat === 'accessories' || prodCat === 'care' || prodCat === 'mist')) {
+    return true;
+  }
+
+  // Smart Pots & Bases synonyms
+  if ((selCat === 'pots' || selCat === 'bases') && (prodCat === 'pots' || prodCat === 'bases' || prodCat === 'smartpot')) {
+    return true;
+  }
+
+  return false;
+}
+window.matchesCategory = matchesCategory;
+
+function selectCategory(category) {
+  state.category = category || 'all';
+  const pills = document.querySelectorAll('.cat-pill');
+  if (pills && pills.length > 0) {
+    pills.forEach(p => {
+      if (p.dataset.category === state.category) {
+        p.classList.add('active');
+      } else {
+        p.classList.remove('active');
+      }
+    });
+  }
+  renderProducts();
+}
+window.selectCategory = selectCategory;
+
+function handleSortChange(sortVal) {
+  state.sortBy = sortVal || 'featured';
+  const sortEl = document.getElementById('sort-select');
+  if (sortEl && sortEl.value !== state.sortBy) {
+    sortEl.value = state.sortBy;
+  }
+  renderProducts();
+}
+window.handleSortChange = handleSortChange;
+
 // --- 6. Render Product Grid ---
 function renderProducts() {
+  if (!productGrid) return;
+
   let filtered = PRODUCTS.filter(p => {
-    const matchCat = state.category === 'all' || p.category === state.category;
-    const matchSearch = p.name.toLowerCase().includes(state.searchQuery.toLowerCase()) ||
-                        p.description.toLowerCase().includes(state.searchQuery.toLowerCase());
+    // Hide deactivated plants from the customer-facing catalog
+    if (p.isActive === false || p.status === 'deactivated' || p.is_active === false) return false;
+
+    const matchCat = matchesCategory(p.category, state.category);
+
+    const nameStr = (p.name || '').toLowerCase();
+    const descStr = (p.description || '').toLowerCase();
+    const catStr = (p.category || '').toLowerCase();
+    const qStr = (state.searchQuery || '').toLowerCase().trim();
+    const matchSearch = !qStr || nameStr.includes(qStr) || descStr.includes(qStr) || catStr.includes(qStr);
+
     return matchCat && matchSearch;
   });
 
   if (state.sortBy === 'price-low') {
-    filtered.sort((a, b) => a.price - b.price);
+    filtered.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
   } else if (state.sortBy === 'price-high') {
-    filtered.sort((a, b) => b.price - a.price);
+    filtered.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
   } else if (state.sortBy === 'rating') {
-    filtered.sort((a, b) => b.rating - a.rating);
+    filtered.sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0));
+  } else if (state.sortBy === 'featured') {
+    filtered.sort((a, b) => Number(b.reviewsCount || 0) - Number(a.reviewsCount || 0));
   }
 
-  resultsCount.textContent = `Showing ${filtered.length} zero-gravity products`;
+  if (resultsCount) {
+    resultsCount.textContent = `Showing ${filtered.length} zero-gravity products`;
+  }
 
   if (filtered.length === 0) {
     productGrid.innerHTML = `
@@ -478,10 +567,13 @@ function renderProducts() {
 
   productGrid.innerHTML = filtered.map(p => {
     const isWish = state.wishlist.has(p.id);
+    const priceNum = Number(p.price || 0);
+    const isOutOfStock = p.stock !== undefined && Number(p.stock) <= 0;
     return `
-      <div class="product-card" data-id="${p.id}">
+      <div class="product-card ${isOutOfStock ? 'is-out-of-stock' : ''}" data-id="${p.id}">
         <div class="card-badge-group">
-          <span class="tag-badge maglev">${p.badge}</span>
+          ${isOutOfStock ? '<span class="tag-badge out-of-stock">Out of Stock</span>' : ''}
+          <span class="tag-badge maglev">${p.badge || 'Zero-G MagLev'}</span>
           ${p.pet === 'safe' ? '<span class="tag-badge petsafe">Pet Safe</span>' : ''}
         </div>
 
@@ -500,15 +592,22 @@ function renderProducts() {
           
           <div class="product-rating">
             <span class="stars-text">★★★★★</span>
-            <span>${p.rating} (${p.reviewsCount})</span>
+            <span>${p.rating || 5.0} (${p.reviewsCount || 0})</span>
           </div>
 
           <div class="product-footer">
-            <span class="price-tag">$${p.price.toFixed(2)}</span>
-            <button class="add-cart-btn" onclick="addToCart('${p.id}')">
-              <i data-lucide="plus"></i>
-              <span>Add to Cart</span>
-            </button>
+            <span class="price-tag">$${priceNum.toFixed(2)}</span>
+            ${isOutOfStock ? `
+              <button class="add-cart-btn disabled out-of-stock" disabled title="This plant is currently out of stock">
+                <i data-lucide="slash"></i>
+                <span>Out of Stock</span>
+              </button>
+            ` : `
+              <button class="add-cart-btn" onclick="addToCart('${p.id}')">
+                <i data-lucide="plus"></i>
+                <span>Add to Cart</span>
+              </button>
+            `}
           </div>
         </div>
       </div>
@@ -521,10 +620,25 @@ function renderProducts() {
 // --- 7. Cart Operations ---
 function addToCart(productId) {
   const product = PRODUCTS.find(p => p.id === productId);
-  if (!product) return;
+  if (!product) return false;
+
+  if (product.isActive === false || product.status === 'deactivated') {
+    showToast(`<strong>${product.name}</strong> is currently deactivated and unavailable for ordering.`);
+    return false;
+  }
+
+  const currentStock = product.stock !== undefined ? Number(product.stock) : 10;
+  if (currentStock <= 0) {
+    showToast(`Sorry, <strong>${product.name}</strong> is currently out of stock.`);
+    return false;
+  }
 
   const existingItem = state.cart.find(item => item.product.id === productId);
   if (existingItem) {
+    if (existingItem.quantity >= currentStock) {
+      showToast(`Cannot add more. Only <strong>${currentStock}</strong> units of <strong>${product.name}</strong> available in stock.`);
+      return false;
+    }
     existingItem.quantity += 1;
   } else {
     state.cart.push({ product, quantity: 1 });
@@ -532,15 +646,24 @@ function addToCart(productId) {
 
   saveCart();
   updateCartUI();
-  showToast(`Added <strong>${product.name}</strong> to your Zero-G Cart`);
+  showToast(`Added <strong>${product.name}</strong> to your Indoor Cart`);
 
   cartBtn.style.transform = 'scale(1.25)';
   setTimeout(() => { cartBtn.style.transform = 'none'; }, 200);
+  return true;
 }
 
 function updateCartQuantity(productId, delta) {
   const item = state.cart.find(i => i.product.id === productId);
   if (!item) return;
+
+  const product = PRODUCTS.find(p => p.id === productId) || item.product;
+  const currentStock = product.stock !== undefined ? Number(product.stock) : 10;
+
+  if (delta > 0 && item.quantity >= currentStock) {
+    showToast(`Cannot add more. Only <strong>${currentStock}</strong> units of <strong>${product.name}</strong> available in stock.`);
+    return;
+  }
 
   item.quantity += delta;
   if (item.quantity <= 0) {
@@ -565,7 +688,7 @@ function updateCartUI() {
     cartItemsContainer.innerHTML = `
       <div style="text-align: center; padding: 40px 0; color: var(--text-muted);">
         <i data-lucide="shopping-bag" style="width: 48px; height: 48px; opacity: 0.5; margin-bottom: 12px;"></i>
-        <p>Your Zero-G cart is currently empty.</p>
+        <p>Your Indoor cart is currently empty.</p>
       </div>
     `;
   } else {
@@ -609,10 +732,10 @@ function updateCartUI() {
 
   const neededForFree = Math.max(0, 99 - subtotal);
   if (isFreeShipping || subtotal === 0) {
-    meterText.textContent = subtotal === 0 ? 'Add $99 for Free Zero-G Delivery' : '🎉 You qualify for FREE Zero-G Delivery!';
+    meterText.textContent = subtotal === 0 ? 'Add $99 for Free Indoor Delivery' : '🎉 You qualify for FREE Indoor Delivery!';
     meterProgress.style.width = subtotal === 0 ? '0%' : '100%';
   } else {
-    meterText.textContent = `Add $${neededForFree.toFixed(2)} more for Free Zero-G Shipping`;
+    meterText.textContent = `Add $${neededForFree.toFixed(2)} more for Free Indoor Shipping`;
     meterProgress.style.width = `${Math.min(100, (subtotal / 99) * 100)}%`;
   }
 
@@ -672,8 +795,8 @@ async function removeFromWishlist(productId) {
 }
 
 function moveToCartFromWishlist(productId) {
-  addToCart(productId);
-  if (state.wishlist.has(productId)) {
+  const added = addToCart(productId);
+  if (added !== false && state.wishlist.has(productId)) {
     state.wishlist.delete(productId);
     try {
       fetch(`${API_BASE}/wishlist/${productId}`, { method: 'DELETE' });
@@ -699,23 +822,35 @@ function updateWishlistUI() {
       </div>
     `;
   } else {
-    wishlistItemsContainer.innerHTML = wishListArray.map(item => `
+    wishlistItemsContainer.innerHTML = wishListArray.map(item => {
+      const isOutOfStock = item.stock !== undefined && Number(item.stock) <= 0;
+      return `
       <div class="cart-item">
         <img src="${resolveImage(item.image)}" alt="${item.name}" />
         <div class="cart-item-details">
-          <div class="cart-item-title">${item.name}</div>
+          <div class="cart-item-title">
+            ${item.name}
+            ${isOutOfStock ? '<span class="tag-badge out-of-stock" style="font-size:0.7rem; padding: 2px 6px; margin-left:6px;">Out of Stock</span>' : ''}
+          </div>
           <div class="cart-item-price">$${item.price.toFixed(2)}</div>
         </div>
         <div style="display: flex; gap: 8px; align-items: center;">
-          <button class="add-cart-btn" onclick="moveToCartFromWishlist('${item.id}')" title="Move to Cart">
-            <i data-lucide="shopping-bag"></i> Move to Cart
-          </button>
+          ${isOutOfStock ? `
+            <button class="add-cart-btn disabled out-of-stock" disabled title="This plant is currently out of stock" style="font-size:0.8rem; padding: 6px 10px;">
+              Out of Stock
+            </button>
+          ` : `
+            <button class="add-cart-btn" onclick="moveToCartFromWishlist('${item.id}')" title="Move to Cart">
+              <i data-lucide="shopping-bag"></i> Move to Cart
+            </button>
+          `}
           <button class="icon-btn" onclick="removeFromWishlist('${item.id}')" title="Remove from wishlist" style="color: #ef4444;">
             <i data-lucide="trash-2"></i>
           </button>
         </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
   }
 
   if (window.lucide) window.lucide.createIcons();
@@ -813,7 +948,7 @@ async function submitOrder() {
   const orderRef = '#PK-MAGLEV-' + Math.floor(1000 + Math.random() * 9000);
   const txnRef = 'TXN-' + state.paymentMethod.toUpperCase() + '-' + Math.floor(10000000 + Math.random() * 90000000);
 
-  let payDetails = 'Instant Zero-G Payment';
+  let payDetails = 'Instant Indoor Payment';
   if (state.paymentMethod === 'upi') {
     payDetails = `VPA: ${upiId} | Instant UPI Verification`;
   } else if (state.paymentMethod === 'card') {
@@ -871,6 +1006,20 @@ async function submitOrder() {
     const savedOrder = await res.json();
     state.orders.unshift(savedOrder);
     localStorage.setItem('plantiko_orders', JSON.stringify(state.orders));
+
+    // Deduct stock in client-side PRODUCTS list
+    if (orderPayload.items && orderPayload.items.length > 0) {
+      orderPayload.items.forEach(item => {
+        const prod = PRODUCTS.find(p => p.id === item.productId || (p.name && p.name.toLowerCase() === (item.productName || '').toLowerCase()));
+        if (prod) {
+          const cur = prod.stock !== undefined ? Number(prod.stock) : 10;
+          prod.stock = Math.max(0, cur - Number(item.quantity || 1));
+        }
+      });
+      renderProducts();
+      if (typeof renderGardenerPortal === 'function') renderGardenerPortal();
+      if (typeof renderAdminDashboard === 'function') renderAdminDashboard();
+    }
 
     // Render Confirmation View ONLY AFTER successful database save
     document.getElementById('succ-order-ref').textContent = savedOrder.id || orderRef;
@@ -930,9 +1079,13 @@ function displayFieldErrors(prefix, errors, generalMsg) {
     for (const [field, messages] of Object.entries(errors)) {
       let targetId = `err-${prefix}-${field}`;
       if (prefix === 'reg' && field === 'confirm_password') targetId = 'err-reg-confirm-password';
+      if (prefix === 'reg' && (field === 'date_of_birth' || field === 'dob')) targetId = 'err-reg-date_of_birth';
       if (prefix === 'login' && field === 'username') targetId = 'err-login-email';
 
-      const fieldErrEl = document.getElementById(targetId);
+      let fieldErrEl = document.getElementById(targetId);
+      if (!fieldErrEl && prefix === 'reg' && (field === 'date_of_birth' || field === 'dob')) {
+        fieldErrEl = document.getElementById('err-reg-dob');
+      }
       if (fieldErrEl) {
         const msgText = Array.isArray(messages) ? messages.join(' ') : messages;
         fieldErrEl.textContent = msgText;
@@ -1027,7 +1180,7 @@ function selectGateRole(role, mode = 'login') {
   if (loginRoleSelect) loginRoleSelect.value = (role === 'gardener' || role === 'admin') ? 'gardener' : 'customer';
 
   const regRoleSelect = document.getElementById('reg-role');
-  if (regRoleSelect) regRoleSelect.value = (role === 'gardener' || role === 'admin') ? 'gardener' : 'customer';
+  if (regRoleSelect) regRoleSelect.value = 'customer';
 
   openAuthTab(mode);
 }
@@ -1122,11 +1275,25 @@ async function handleLoginSubmit() {
   }
 }
 
+function calculateAgeFromDate(dateStr) {
+  if (!dateStr) return null;
+  const birthDate = new Date(dateStr);
+  if (isNaN(birthDate.getTime())) return null;
+  const today = new Date();
+  let age = today.getFullYear() - birthDate.getFullYear();
+  const monthDiff = today.getMonth() - birthDate.getMonth();
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+    age--;
+  }
+  return age;
+}
+
 async function handleRegisterSubmit() {
   clearAuthErrors();
   const name = document.getElementById('reg-name').value.trim();
   const email = document.getElementById('reg-email').value.trim();
   const phone = document.getElementById('reg-phone') ? document.getElementById('reg-phone').value.trim() : '';
+  const dobInput = document.getElementById('reg-dob') ? document.getElementById('reg-dob').value.trim() : '';
   const roleSelect = document.getElementById('reg-role');
   const role = roleSelect ? roleSelect.value : 'customer';
   const password = document.getElementById('reg-password').value.trim();
@@ -1149,6 +1316,16 @@ async function handleRegisterSubmit() {
   if (!phone) {
     clientErrors.phone = ['Phone number is required.'];
     hasClientError = true;
+  }
+  if (!dobInput) {
+    clientErrors.date_of_birth = ['Date of birth is required.'];
+    hasClientError = true;
+  } else {
+    const age = calculateAgeFromDate(dobInput);
+    if (age === null || isNaN(age)) {
+      clientErrors.date_of_birth = ['Please enter a valid date of birth.'];
+      hasClientError = true;
+    }
   }
   if (!password) {
     clientErrors.password = ['Password is required.'];
@@ -1181,11 +1358,18 @@ async function handleRegisterSubmit() {
         'Content-Type': 'application/json',
         'X-CSRFToken': getCsrfToken()
       },
-      body: JSON.stringify({ name, email, phone, role, password, confirm_password: confirmPassword })
+      body: JSON.stringify({ name, email, phone, date_of_birth: dobInput, role, password, confirm_password: confirmPassword })
     });
 
     const data = await res.json();
-    if (res.ok && data.success && data.user) {
+    if (res.ok && data.success) {
+      if (data.can_login === false) {
+        showToast(data.message || 'Account created successfully! Note: Only users aged between 25 and 40 can log in.');
+        const regForm = document.getElementById('register-form');
+        if (regForm) regForm.reset();
+        openAuthTab('login');
+        return;
+      }
       newUser = data.user;
     } else {
       errorMessage = data.error || errorMessage;
@@ -1228,14 +1412,29 @@ function openGardenerPortal() {
 
 function renderGardenerPortal() {
   const user = state.user || { name: 'Master Kenji', gardenId: 'g-zen-01' };
-  const userGarden = state.gardens.find(g => g.id === user.gardenId || g.owner === user.name) || state.gardens[0];
+  const userGarden = state.gardens.find(g => g.id === user.gardenId || g.owner === user.name) || state.gardens[0] || { id: 'g-zen-01', name: 'Plantiko Zen Garden', owner: 'Master Kenji' };
 
   const gardenStatElement = document.getElementById('gard-stat-garden');
   if (gardenStatElement) gardenStatElement.textContent = userGarden.name;
 
-  const gardenerPlants = PRODUCTS.filter(p => p.gardenId === userGarden.id || p.gardenerName === user.name);
+  const gardenerPlants = PRODUCTS.filter(p => p.gardenId === userGarden.id || p.gardenerName === user.name || !p.gardenId);
+  const activeGardenerPlants = gardenerPlants.filter(p => p.isActive !== false && p.status !== 'deactivated');
+  const deactivatedGardenerPlants = gardenerPlants.filter(p => p.isActive === false || p.status === 'deactivated');
+
   const plantStatElement = document.getElementById('gard-stat-plants');
-  if (plantStatElement) plantStatElement.textContent = gardenerPlants.length;
+  if (plantStatElement) plantStatElement.textContent = `${activeGardenerPlants.length} (${gardenerPlants.length} total)`;
+
+  const countAll = document.getElementById('g-count-all');
+  if (countAll) countAll.textContent = gardenerPlants.length;
+  const countActive = document.getElementById('g-count-active');
+  if (countActive) countActive.textContent = activeGardenerPlants.length;
+  const countDeact = document.getElementById('g-count-deactivated');
+  if (countDeact) countDeact.textContent = deactivatedGardenerPlants.length;
+
+  const gardActiveTabCount = document.getElementById('gardener-active-plants-tab-count');
+  if (gardActiveTabCount) gardActiveTabCount.textContent = activeGardenerPlants.length;
+  const gardDeactTabCount = document.getElementById('gardener-deactivated-plants-tab-count');
+  if (gardDeactTabCount) gardDeactTabCount.textContent = deactivatedGardenerPlants.length;
 
   const allGardenerOrders = state.orders.filter(o => !user.gardenId || o.gardenId === userGarden.id || o.gardenerName === user.name || !o.gardenId);
   
@@ -1257,7 +1456,7 @@ function renderGardenerPortal() {
 
   // Populate Add Plant garden select dropdown
   const gardenSelect = document.getElementById('g-p-garden');
-  if (gardenSelect) {
+  if (gardenSelect && state.gardens.length > 0) {
     gardenSelect.innerHTML = state.gardens.map(g => `
       <option value="${g.id}">${g.name} (${g.owner})</option>
     `).join('');
@@ -1292,19 +1491,16 @@ function renderGardenerPortal() {
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
               <div>
                 <strong style="color: var(--primary-emerald); font-size: 1.05rem;">${o.id}</strong> — <span style="color: #fff; font-weight: 600;">Customer: ${o.customer}</span>
-                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Item: <strong>${o.productName || 'Levitating Plant Parcel'}</strong> | Total: <span style="color: var(--primary-emerald); font-weight: 700;">$${o.total.toFixed(2)}</span> | Date: ${o.date}</div>
-                <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 2px;">Delivery Address: ${o.address || 'Standard Zero-G Address'}</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Item: <strong>${o.productName || 'Levitating Plant Parcel'}</strong> | Total: <span style="color: var(--primary-emerald); font-weight: 700;">$${Number(o.total).toFixed(2)}</span> | Date: ${o.date}</div>
+                <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 2px;">Shipping Address: ${o.address || 'Central Bio-Dome, Unit 4B'}</div>
               </div>
-              <span class="status-tag ${tagClass}">${o.status}</span>
+              <div style="text-align: right;">
+                <span class="status-tag ${tagClass}">${o.status}</span>
+                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 6px;">Payment: ${o.paymentMethod || 'Card'} (${o.paymentStatus || 'Paid'})</div>
+              </div>
             </div>
 
-            ${currentNote ? `
-              <div style="font-size: 0.82rem; background: rgba(52,211,153,0.08); border-left: 3px solid var(--primary-emerald); padding: 8px 12px; border-radius: 4px; margin-bottom: 12px; color: #a7f3d0;">
-                <strong>Gardener Note to Customer:</strong> "${currentNote}"
-              </div>
-            ` : ''}
-
-            <!-- Gardener Status Control Box -->
+            <!-- Gardener Care Advice & Order Progress Controls -->
             <div style="background: rgba(0,0,0,0.25); padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.06); margin-top: 10px;">
               <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Update Customer Order Status:</div>
               <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
@@ -1320,9 +1516,9 @@ function renderGardenerPortal() {
               </div>
               
               <div style="display: flex; gap: 8px; margin-top: 12px;">
-                <input type="text" id="note-input-${safeId}" placeholder="Optional note for customer (e.g. tracking code or care tip)..." value="${currentNote}" style="flex: 1; padding: 7px 12px; font-size: 0.82rem; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 4px; color: #fff;" />
+                <input type="text" id="note-input-${safeId}" placeholder="Add or update care tips for customer..." value="${currentNote}" style="flex: 1; padding: 7px 12px; font-size: 0.82rem; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 4px; color: #fff;" />
                 <button class="btn btn-primary btn-xs" style="padding: 7px 14px; font-size: 0.8rem; font-weight: 600;" onclick="submitGardenerNote('${o.id}')">
-                  Save & Send Note
+                  Update Note
                 </button>
               </div>
             </div>
@@ -1332,7 +1528,7 @@ function renderGardenerPortal() {
     }
   }
 
-  // 2. Render Delivered Orders Page List in Gardener Portal
+  // 2. Render Delivered Orders History
   const deliveredListContainer = document.getElementById('gardener-delivered-orders-list');
   if (deliveredListContainer) {
     if (deliveredOrders.length === 0) {
@@ -1341,13 +1537,8 @@ function renderGardenerPortal() {
           <i data-lucide="package-search" style="width: 42px; height: 42px; color: var(--text-muted); margin-bottom: 10px; opacity: 0.6;"></i>
           <h4 style="color: #fff; font-size: 1.1rem; margin-bottom: 6px;">No Delivered Orders Yet</h4>
           <p style="font-size: 0.86rem; color: var(--text-muted); max-width: 440px; margin: 0 auto 16px;">
-            When an order is marked as <strong>Delivered</strong> in active customer orders, it will automatically move to this Delivered Page & update to <strong>Previously Booked</strong> on the customer's portal.
+            When an order is marked as <strong>Delivered</strong>, it automatically moves to this Delivered Page & updates to <strong>Previously Booked</strong> on the customer's portal.
           </p>
-          ${activeOrders.length > 0 ? `
-            <button class="btn btn-secondary btn-sm" onclick="switchGardenerTab('orders')">
-              <i data-lucide="package"></i> View Customer Orders (${activeOrders.length})
-            </button>
-          ` : ''}
         </div>
       `;
     } else {
@@ -1365,7 +1556,7 @@ function renderGardenerPortal() {
                 </div>
                 <div style="font-size: 0.95rem; color: #fff; font-weight: 700; margin-top: 4px;">Customer: ${o.customer}</div>
                 <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
-                  Item: <strong>${o.productName || 'Levitating Plant Parcel'}</strong> | Total: <span style="color: var(--primary-emerald); font-weight: 700;">$${o.total.toFixed(2)}</span> | Booked: ${o.date}
+                  Item: <strong>${o.productName || 'Levitating Plant Parcel'}</strong> | Total: <span style="color: var(--primary-emerald); font-weight: 700;">$${Number(o.total).toFixed(2)}</span> | Booked: ${o.date}
                 </div>
                 <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 2px;">Delivery Destination: ${o.address || 'Standard Zero-G Address'}</div>
               </div>
@@ -1400,31 +1591,113 @@ function renderGardenerPortal() {
   // 3. Render Gardener Inventory Table
   const inventoryBody = document.getElementById('gardener-inventory-table-body');
   if (inventoryBody) {
-    inventoryBody.innerHTML = gardenerPlants.map(p => `
-      <tr>
-        <td>
-          <img src="${resolveImage(p.image)}" class="adm-thumb" alt="${p.name}" />
-          <strong>${p.name}</strong>
-        </td>
-        <td>${p.gardenName || userGarden.name}</td>
-        <td>
-          <div style="display: flex; align-items: center; gap: 4px;">
-            <span style="color: var(--primary-emerald); font-weight: 700;">$</span>
-            <input type="number" step="0.01" id="g-rate-input-${p.id}" value="${p.price.toFixed(2)}" style="width: 75px; padding: 4px 6px; font-size: 0.85rem; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 4px; color: #fff;" />
-          </div>
-        </td>
-        <td>
-          <div style="display: flex; align-items: center; gap: 4px;">
-            <input type="number" id="g-stock-input-${p.id}" value="${p.stock || 10}" min="0" style="width: 65px; padding: 4px 6px; font-size: 0.85rem; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 4px; color: #fff;" />
-            <button class="btn btn-xs btn-glow" onclick="handleUpdatePlantStockAndRate('${p.id}', 'g')">Save</button>
-          </div>
-        </td>
-        <td><span class="tag-badge maglev">${p.badge}</span></td>
-        <td>
-          <button class="btn-danger-xs" onclick="deleteAdminProduct('${p.id}')">Remove</button>
-        </td>
-      </tr>
-    `).join('');
+    let displayedPlants = gardenerPlants;
+    if (state.gardenerPlantFilter === 'active') {
+      displayedPlants = activeGardenerPlants;
+    } else if (state.gardenerPlantFilter === 'deactivated') {
+      displayedPlants = deactivatedGardenerPlants;
+    }
+
+    if (displayedPlants.length === 0) {
+      inventoryBody.innerHTML = `
+        <tr>
+          <td colspan="6" style="text-align: center; padding: 30px; color: var(--text-muted);">
+            No plants found in this filter view.
+          </td>
+        </tr>
+      `;
+    } else {
+      inventoryBody.innerHTML = displayedPlants.map(p => {
+        const isDeact = (p.isActive === false || p.status === 'deactivated');
+        return `
+          <tr class="${isDeact ? 'plant-deactivated-row' : ''}">
+            <td>
+              <img src="${resolveImage(p.image)}" class="adm-thumb" alt="${p.name}" />
+              <strong>${p.name}</strong>
+            </td>
+            <td>${p.gardenName || userGarden.name}</td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 4px;">
+                <span style="color: var(--primary-emerald); font-weight: 700;">$</span>
+                <input type="number" step="0.01" id="g-rate-input-${p.id}" value="${Number(p.price).toFixed(2)}" style="width: 75px; padding: 4px 6px; font-size: 0.85rem; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 4px; color: #fff;" />
+              </div>
+            </td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 4px;">
+                <input type="number" id="g-stock-input-${p.id}" value="${p.stock !== undefined ? p.stock : 10}" min="0" style="width: 65px; padding: 4px 6px; font-size: 0.85rem; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 4px; color: #fff;" />
+                <button class="btn btn-xs btn-glow" onclick="handleUpdatePlantStockAndRate('${p.id}', 'g')">Save</button>
+              </div>
+            </td>
+            <td>
+              ${isDeact 
+                ? `<span class="status-badge-deactivated" title="Plant deactivated and hidden from customer catalog"><span style="width:7px;height:7px;border-radius:50%;background:#fbbf24;display:inline-block;"></span> Deactivated</span>`
+                : `<span class="status-badge-active" title="Plant live in customer catalog"><span style="width:7px;height:7px;border-radius:50%;background:#34d399;display:inline-block;"></span> Active</span>`
+              }
+            </td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                ${isDeact 
+                  ? `<button type="button" class="btn-sm btn-glow" style="background: rgba(16,185,129,0.25); color: #34d399; border: 1px solid rgba(16,185,129,0.5); font-weight: 700; padding: 4px 10px; font-size: 0.78rem; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;" onclick="handleReactivatePlant('${p.id}')" title="Reactivate plant for customer store"><i data-lucide="refresh-cw"></i> Reactivate</button>`
+                  : `<button type="button" class="btn-warning-xs" onclick="openDeactivateConfirmModal('${p.id}')" title="Deactivate plant and hide from customers"><i data-lucide="power"></i> Deactivate</button>`
+                }
+                <button type="button" class="btn-info-xs" onclick="openPlantHistoryModal('${p.id}')" title="View plant specifications and past order history"><i data-lucide="history"></i> History</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+  }
+
+  // 3B. Render Gardener Deactivated Table
+  const gardDeactBody = document.getElementById('gardener-deactivated-table-body');
+  if (gardDeactBody) {
+    if (deactivatedGardenerPlants.length === 0) {
+      gardDeactBody.innerHTML = `
+        <tr>
+          <td colspan="6" style="text-align: center; padding: 35px 20px; color: var(--text-muted);">
+            <i data-lucide="check-circle" style="width: 32px; height: 32px; color: #34d399; margin-bottom: 6px; opacity: 0.8;"></i>
+            <h4 style="color: #fff; margin-bottom: 4px; font-size: 1.05rem;">No Deactivated Plants</h4>
+            <p style="font-size: 0.85rem; margin: 0;">All your botanical inventory items are currently active and live in the customer shop.</p>
+          </td>
+        </tr>
+      `;
+    } else {
+      gardDeactBody.innerHTML = deactivatedGardenerPlants.map(p => `
+        <tr class="plant-deactivated-row">
+          <td>
+            <img src="${resolveImage(p.image)}" class="adm-thumb" alt="${p.name}" />
+            <strong>${p.name}</strong>
+          </td>
+          <td>${p.gardenName || userGarden.name}</td>
+          <td>
+            <div style="display: flex; align-items: center; gap: 4px;">
+              <span style="color: var(--primary-emerald); font-weight: 700;">$</span>
+              <input type="number" step="0.01" id="g-deact-rate-input-${p.id}" value="${Number(p.price).toFixed(2)}" style="width: 75px; padding: 4px 6px; font-size: 0.85rem; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 4px; color: #fff;" />
+            </div>
+          </td>
+          <td>
+            <div style="display: flex; align-items: center; gap: 4px;">
+              <input type="number" id="g-deact-stock-input-${p.id}" value="${p.stock !== undefined ? p.stock : 10}" min="0" style="width: 65px; padding: 4px 6px; font-size: 0.85rem; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 4px; color: #fff;" />
+              <button class="btn btn-xs btn-glow" onclick="handleUpdatePlantStockAndRate('${p.id}', 'g-deact')">Save</button>
+            </div>
+          </td>
+          <td>
+            <span class="status-badge-deactivated" title="Plant is hidden from customers in shop"><span style="width:7px;height:7px;border-radius:50%;background:#fbbf24;display:inline-block;"></span> Deactivated</span>
+          </td>
+          <td>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <button type="button" class="btn-sm btn-glow" style="background: rgba(16,185,129,0.25); color: #34d399; border: 1px solid rgba(16,185,129,0.5); font-weight: 700; padding: 4px 10px; font-size: 0.78rem; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;" onclick="handleReactivatePlant('${p.id}')" title="Reactivate plant for customer store">
+                <i data-lucide="refresh-cw"></i> Reactivate
+              </button>
+              <button type="button" class="btn-info-xs" onclick="openPlantHistoryModal('${p.id}')" title="View plant specifications and past order history">
+                <i data-lucide="history"></i> History
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
   }
 
   if (window.lucide) window.lucide.createIcons();
@@ -1452,12 +1725,37 @@ async function submitGardenerStatus(orderId, newStatus) {
   localStorage.setItem('plantiko_orders', JSON.stringify(state.orders));
 
   try {
-    await fetch(`${API_BASE}/orders/${orderId}/status`, {
+    const encodedId = encodeURIComponent(orderId);
+    const res = await fetch(`${API_BASE}/orders/${encodedId}/status`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status: newStatus, gardenerNote: note })
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': getCsrfToken()
+      },
+      body: JSON.stringify({ id: orderId, status: newStatus, gardenerNote: note })
     });
-  } catch (e) {}
+    if (!res.ok) {
+      await fetch(`${API_BASE}/orders`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': getCsrfToken()
+        },
+        body: JSON.stringify({ id: orderId, status: newStatus, gardenerNote: note })
+      });
+    }
+  } catch (e) {
+    try {
+      await fetch(`${API_BASE}/orders`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': getCsrfToken()
+        },
+        body: JSON.stringify({ id: orderId, status: newStatus, gardenerNote: note })
+      });
+    } catch (err) {}
+  }
 
   if (isDelivered && state.customerOrdersTab === 'active') {
     state.customerOrdersTab = 'completed';
@@ -1488,12 +1786,37 @@ async function submitGardenerNote(orderId) {
   localStorage.setItem('plantiko_orders', JSON.stringify(state.orders));
 
   try {
-    await fetch(`${API_BASE}/orders/${orderId}/status`, {
+    const encodedId = encodeURIComponent(orderId);
+    const res = await fetch(`${API_BASE}/orders/${encodedId}/status`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status: o.status, gardenerNote: note })
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': getCsrfToken()
+      },
+      body: JSON.stringify({ id: orderId, status: o.status, gardenerNote: note })
     });
-  } catch (e) {}
+    if (!res.ok) {
+      await fetch(`${API_BASE}/orders`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': getCsrfToken()
+        },
+        body: JSON.stringify({ id: orderId, status: o.status, gardenerNote: note })
+      });
+    }
+  } catch (e) {
+    try {
+      await fetch(`${API_BASE}/orders`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': getCsrfToken()
+        },
+        body: JSON.stringify({ id: orderId, status: o.status, gardenerNote: note })
+      });
+    } catch (err) {}
+  }
 
   if (typeof renderGardenerPortal === 'function') {
     try { renderGardenerPortal(); } catch (e) {}
@@ -1503,27 +1826,69 @@ async function submitGardenerNote(orderId) {
   showToast(`Saved customer note for <strong>${orderId}</strong>!`);
 }
 
-async function handleGardenerAddPlant() {
-  const nameInput = document.getElementById('g-p-name') || document.getElementById('g-p-name-s');
-  const name = nameInput ? nameInput.value.trim() : '';
-  const currentGarden = state.gardens[0] || { id: 'g-plantiko-01', name: 'Plantiko Bio-Garden', owner: 'Master Kenji (Admin & Gardener)' };
-  const categoryEl = document.getElementById('g-p-category') || document.getElementById('g-p-category-s');
-  const category = categoryEl ? categoryEl.value : 'indoor';
-  const priceEl = document.getElementById('g-p-price') || document.getElementById('g-p-price-s');
-  const price = parseFloat(priceEl ? priceEl.value : 0);
-  const stockEl = document.getElementById('g-p-stock') || document.getElementById('g-p-stock-s');
-  const stock = parseInt(stockEl ? stockEl.value : 10);
-  const badgeEl = document.getElementById('g-p-badge') || document.getElementById('g-p-badge-s');
-  const badge = (badgeEl && badgeEl.value) ? badgeEl.value : 'Plantiko Verified';
-  const imageEl = document.getElementById('g-p-image') || document.getElementById('g-p-image-s');
-  const image = imageEl ? imageEl.value : 'assets/monstera.png';
-  const descEl = document.getElementById('g-p-desc') || document.getElementById('g-p-desc-s');
-  const desc = (descEl && descEl.value) ? descEl.value : 'Cultivated with specialized magnetic bio-nutrients in Plantiko Bio-Garden.';
+async function handleGardenerAddPlant(formEl) {
+  let name = '';
+  let price = NaN;
+  let category = 'indoor';
+  let stock = 10;
+  let badge = 'Plantiko Verified';
+  let image = 'assets/monstera.png';
+  let desc = 'Cultivated with specialized magnetic bio-nutrients in Plantiko Bio-Garden.';
 
-  if (!name || isNaN(price)) {
+  // 1. If formEl is passed, read directly from the submitted form's elements
+  if (formEl && formEl.tagName === 'FORM') {
+    const nEl = formEl.querySelector('#g-p-name-s') || formEl.querySelector('#g-p-name') || formEl.querySelector('input[type="text"]');
+    const pEl = formEl.querySelector('#g-p-price-s') || formEl.querySelector('#g-p-price') || formEl.querySelector('input[type="number"][step]');
+    const cEl = formEl.querySelector('#g-p-category-s') || formEl.querySelector('#g-p-category') || formEl.querySelector('select');
+    const sEl = formEl.querySelector('#g-p-stock-s') || formEl.querySelector('#g-p-stock');
+    const bEl = formEl.querySelector('#g-p-badge-s') || formEl.querySelector('#g-p-badge');
+    const iEl = formEl.querySelector('#g-p-image-s') || formEl.querySelector('#g-p-image');
+    const dEl = formEl.querySelector('#g-p-desc-s') || formEl.querySelector('#g-p-desc');
+
+    if (nEl && nEl.value) name = nEl.value.trim();
+    if (pEl && pEl.value) price = parseFloat(pEl.value);
+    if (cEl && cEl.value) category = cEl.value;
+    if (sEl && sEl.value) stock = parseInt(sEl.value) || 10;
+    if (bEl && bEl.value && bEl.value.trim()) badge = bEl.value.trim();
+    if (iEl && iEl.value) image = iEl.value;
+    if (dEl && dEl.value && dEl.value.trim()) desc = dEl.value.trim();
+  }
+
+  // 2. Fallback: inspect standalone page inputs then modal inputs directly
+  if (!name || isNaN(price) || price <= 0) {
+    const sName = document.getElementById('g-p-name-s')?.value?.trim();
+    const sPrice = parseFloat(document.getElementById('g-p-price-s')?.value);
+    const mName = document.getElementById('g-p-name')?.value?.trim();
+    const mPrice = parseFloat(document.getElementById('g-p-price')?.value);
+
+    if (sName && !isNaN(sPrice) && sPrice > 0) {
+      name = sName;
+      price = sPrice;
+      category = document.getElementById('g-p-category-s')?.value || category;
+      stock = parseInt(document.getElementById('g-p-stock-s')?.value) || stock;
+      badge = document.getElementById('g-p-badge-s')?.value?.trim() || badge;
+      image = document.getElementById('g-p-image-s')?.value || image;
+      desc = document.getElementById('g-p-desc-s')?.value?.trim() || desc;
+    } else if (mName && !isNaN(mPrice) && mPrice > 0) {
+      name = mName;
+      price = mPrice;
+      category = document.getElementById('g-p-category')?.value || category;
+      stock = parseInt(document.getElementById('g-p-stock')?.value) || stock;
+      badge = document.getElementById('g-p-badge')?.value?.trim() || badge;
+      image = document.getElementById('g-p-image')?.value || image;
+      desc = document.getElementById('g-p-desc')?.value?.trim() || desc;
+    } else {
+      name = name || sName || mName || '';
+      price = !isNaN(price) ? price : (!isNaN(sPrice) ? sPrice : (!isNaN(mPrice) ? mPrice : NaN));
+    }
+  }
+
+  if (!name || isNaN(price) || price <= 0) {
     showToast('Please provide a valid plant name and price.');
     return;
   }
+
+  const currentGarden = state.gardens[0] || { id: 'g-plantiko-01', name: 'Plantiko Bio-Garden', owner: 'Master Kenji (Admin & Gardener)' };
 
   const newProd = {
     id: 'pk-gardener-' + Date.now(),
@@ -1534,8 +1899,8 @@ async function handleGardenerAddPlant() {
     category,
     price,
     stock,
-    rating: 4.98,
-    reviewsCount: 1,
+    rating: 5.0,
+    reviewsCount: 0,
     image,
     badge,
     light: 'bright',
@@ -1543,7 +1908,9 @@ async function handleGardenerAddPlant() {
     pet: 'safe',
     dimensions: '25cm x 25cm x 30cm',
     levitationStability: '100% Lock',
-    description: desc
+    description: desc,
+    isActive: true,
+    status: 'active'
   };
 
   PRODUCTS.unshift(newProd);
@@ -1558,12 +1925,14 @@ async function handleGardenerAddPlant() {
 
   renderProducts();
   renderAdminDashboard();
+  renderGardenerPortal();
   showToast(`Added <strong>${name}</strong> ($${price.toFixed(2)}, ${stock} in stock) to Plantiko Bio-Garden!`);
   const form1 = document.getElementById('gardener-add-plant-form');
   if (form1) form1.reset();
   const form2 = document.getElementById('standalone-gardener-add-plant-form');
   if (form2) form2.reset();
   switchAdminTab('products');
+  switchGardenerTab('inventory');
 }
 window.handleGardenerAddPlant = handleGardenerAddPlant;
 
@@ -1571,8 +1940,10 @@ async function handleUpdatePlantStockAndRate(productId, prefix = 'adm') {
   const p = PRODUCTS.find(prod => prod.id === productId);
   if (!p) return;
 
-  const rateInput = document.getElementById(`${prefix === 'g' ? 'g-rate-input' : 'rate-input'}-${productId}`);
-  const stockInput = document.getElementById(`${prefix === 'g' ? 'g-stock-input' : 'stock-input'}-${productId}`);
+  const rateInput = document.getElementById(`${prefix}-rate-input-${productId}`) ||
+                    document.getElementById(`${prefix === 'g' ? 'g-rate-input' : 'rate-input'}-${productId}`);
+  const stockInput = document.getElementById(`${prefix}-stock-input-${productId}`) ||
+                     document.getElementById(`${prefix === 'g' ? 'g-stock-input' : 'stock-input'}-${productId}`);
 
   const newPrice = rateInput ? parseFloat(rateInput.value) : p.price;
   const newStock = stockInput ? parseInt(stockInput.value) : (p.stock || 10);
@@ -1595,6 +1966,7 @@ async function handleUpdatePlantStockAndRate(productId, prefix = 'adm') {
 
   renderProducts();
   renderAdminDashboard();
+  if (typeof renderGardenerPortal === 'function') renderGardenerPortal();
   showToast(`Updated <strong>${p.name}</strong>: Price = $${newPrice.toFixed(2)}, Stock = ${newStock} units`);
 }
 window.handleUpdatePlantStockAndRate = handleUpdatePlantStockAndRate;
@@ -1616,8 +1988,23 @@ function renderAdminDashboard() {
   const gardenNameEl = document.getElementById('adm-stat-garden-name');
   if (gardenNameEl) gardenNameEl.textContent = currentGarden.name;
 
+  const activeProducts = PRODUCTS.filter(p => p.isActive !== false && p.status !== 'deactivated');
+  const deactivatedProducts = PRODUCTS.filter(p => p.isActive === false || p.status === 'deactivated');
+
+  const admCountAll = document.getElementById('adm-count-all');
+  if (admCountAll) admCountAll.textContent = PRODUCTS.length;
+  const admCountActive = document.getElementById('adm-count-active');
+  if (admCountActive) admCountActive.textContent = activeProducts.length;
+  const admCountDeact = document.getElementById('adm-count-deactivated');
+  if (admCountDeact) admCountDeact.textContent = deactivatedProducts.length;
+
+  const admActiveTabCount = document.getElementById('adm-active-plants-tab-count');
+  if (admActiveTabCount) admActiveTabCount.textContent = activeProducts.length;
+  const admDeactTabCount = document.getElementById('adm-deactivated-plants-tab-count');
+  if (admDeactTabCount) admDeactTabCount.textContent = deactivatedProducts.length;
+
   const prodCountEl = document.getElementById('adm-stat-products');
-  if (prodCountEl) prodCountEl.textContent = PRODUCTS.length;
+  if (prodCountEl) prodCountEl.textContent = `${activeProducts.length} (${PRODUCTS.length} total)`;
 
   const activeOrders = state.orders.filter(o => !o.status.toLowerCase().includes('delivered'));
   const deliveredOrders = state.orders.filter(o => o.status.toLowerCase().includes('delivered'));
@@ -1632,8 +2019,8 @@ function renderAdminDashboard() {
   if (deliveredBadgeEl) deliveredBadgeEl.textContent = deliveredOrders.length;
 
   // Financial Calculations
-  const deliveredRevenue = deliveredOrders.reduce((sum, o) => sum + o.total, 0);
-  const pendingRevenue = activeOrders.reduce((sum, o) => sum + o.total, 0);
+  const deliveredRevenue = deliveredOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+  const pendingRevenue = activeOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
   const listedStockValue = PRODUCTS.reduce((sum, p) => sum + (p.price * (p.stock !== undefined ? p.stock : 10)), 0);
   const totalRev = (deliveredRevenue + pendingRevenue) || currentGarden.totalSales || 1450.00;
 
@@ -1679,17 +2066,14 @@ function renderAdminDashboard() {
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
               <div>
                 <strong style="color: var(--primary-emerald); font-size: 1.05rem;">${o.id}</strong> — <span style="color: #fff; font-weight: 600;">Customer: ${o.customer}</span>
-                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Item: <strong>${o.productName || 'Levitating Plant Parcel'}</strong> | Total: <span style="color: var(--primary-emerald); font-weight: 700;">$${o.total.toFixed(2)}</span> | Date: ${o.date}</div>
-                <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 2px;">Delivery Address: ${o.address || 'Standard Zero-G Address'}</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Item: <strong>${o.productName || 'Levitating Plant Parcel'}</strong> | Total: <span style="color: var(--primary-emerald); font-weight: 700;">$${Number(o.total).toFixed(2)}</span> | Date: ${o.date}</div>
+                <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 2px;">Shipping Address: ${o.address || 'Central Bio-Dome, Unit 4B'}</div>
               </div>
-              <span class="status-tag ${tagClass}">${o.status}</span>
+              <div style="text-align: right;">
+                <span class="status-tag ${tagClass}">${o.status}</span>
+                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 6px;">Payment: ${o.paymentMethod || 'Card'} (${o.paymentStatus || 'Paid'})</div>
+              </div>
             </div>
-
-            ${currentNote ? `
-              <div style="font-size: 0.82rem; background: rgba(52,211,153,0.08); border-left: 3px solid var(--primary-emerald); padding: 8px 12px; border-radius: 4px; margin-bottom: 12px; color: #a7f3d0;">
-                <strong>Gardener Note to Customer:</strong> "${currentNote}"
-              </div>
-            ` : ''}
 
             <!-- Admin & Gardener Status Control Box -->
             <div style="background: rgba(0,0,0,0.25); padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.06); margin-top: 10px;">
@@ -1747,7 +2131,7 @@ function renderAdminDashboard() {
                 </div>
                 <div style="font-size: 0.95rem; color: #fff; font-weight: 700; margin-top: 4px;">Customer: ${o.customer}</div>
                 <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
-                  Item: <strong>${o.productName || 'Levitating Plant Parcel'}</strong> | Total: <span style="color: var(--primary-emerald); font-weight: 700;">$${o.total.toFixed(2)}</span> | Booked: ${o.date}
+                  Item: <strong>${o.productName || 'Levitating Plant Parcel'}</strong> | Total: <span style="color: var(--primary-emerald); font-weight: 700;">$${Number(o.total).toFixed(2)}</span> | Booked: ${o.date}
                 </div>
                 <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 2px;">Delivery Destination: ${o.address || 'Standard Zero-G Address'}</div>
               </div>
@@ -1782,31 +2166,113 @@ function renderAdminDashboard() {
   // 3. Render Product Catalog Table
   const prodTableBody = document.getElementById('admin-products-table-body');
   if (prodTableBody) {
-    prodTableBody.innerHTML = PRODUCTS.map(p => `
-      <tr>
-        <td>
-          <img src="${resolveImage(p.image)}" class="adm-thumb" alt="${p.name}" />
-          <strong>${p.name}</strong>
-        </td>
-        <td><span class="tag-badge maglev">${p.category}</span></td>
-        <td>
-          <div style="display: flex; align-items: center; gap: 4px;">
-            <span style="color: var(--primary-emerald); font-weight: 700;">$</span>
-            <input type="number" step="0.01" id="rate-input-${p.id}" value="${p.price.toFixed(2)}" style="width: 75px; padding: 4px 6px; font-size: 0.85rem; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 4px; color: #fff;" />
-          </div>
-        </td>
-        <td>
-          <div style="display: flex; align-items: center; gap: 4px;">
-            <input type="number" id="stock-input-${p.id}" value="${p.stock !== undefined ? p.stock : 10}" min="0" style="width: 65px; padding: 4px 6px; font-size: 0.85rem; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 4px; color: #fff;" />
-            <button class="btn btn-xs btn-glow" onclick="handleUpdatePlantStockAndRate('${p.id}', 'adm')">Save</button>
-          </div>
-        </td>
-        <td><span class="tag-badge maglev">${p.badge || 'Plantiko Bio'}</span></td>
-        <td>
-          <button class="btn-danger-xs" onclick="deleteAdminProduct('${p.id}')">Delete</button>
-        </td>
-      </tr>
-    `).join('');
+    let displayedProducts = PRODUCTS;
+    if (state.adminPlantFilter === 'active') {
+      displayedProducts = activeProducts;
+    } else if (state.adminPlantFilter === 'deactivated') {
+      displayedProducts = deactivatedProducts;
+    }
+
+    if (displayedProducts.length === 0) {
+      prodTableBody.innerHTML = `
+        <tr>
+          <td colspan="6" style="text-align: center; padding: 30px; color: var(--text-muted);">
+            No plants found in this filter view.
+          </td>
+        </tr>
+      `;
+    } else {
+      prodTableBody.innerHTML = displayedProducts.map(p => {
+        const isDeact = (p.isActive === false || p.status === 'deactivated');
+        return `
+          <tr class="${isDeact ? 'plant-deactivated-row' : ''}">
+            <td>
+              <img src="${resolveImage(p.image)}" class="adm-thumb" alt="${p.name}" />
+              <strong>${p.name}</strong>
+            </td>
+            <td><span class="tag-badge maglev">${p.category}</span></td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 4px;">
+                <span style="color: var(--primary-emerald); font-weight: 700;">$</span>
+                <input type="number" step="0.01" id="rate-input-${p.id}" value="${Number(p.price).toFixed(2)}" style="width: 75px; padding: 4px 6px; font-size: 0.85rem; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 4px; color: #fff;" />
+              </div>
+            </td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 4px;">
+                <input type="number" id="stock-input-${p.id}" value="${p.stock !== undefined ? p.stock : 10}" min="0" style="width: 65px; padding: 4px 6px; font-size: 0.85rem; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 4px; color: #fff;" />
+                <button class="btn btn-xs btn-glow" onclick="handleUpdatePlantStockAndRate('${p.id}', 'adm')">Save</button>
+              </div>
+            </td>
+            <td>
+              ${isDeact 
+                ? `<span class="status-badge-deactivated" title="Plant is hidden from customers in shop"><span style="width:7px;height:7px;border-radius:50%;background:#fbbf24;display:inline-block;"></span> Deactivated</span>`
+                : `<span class="status-badge-active" title="Plant is active and visible in customer shop"><span style="width:7px;height:7px;border-radius:50%;background:#34d399;display:inline-block;"></span> Active</span>`
+              }
+            </td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                ${isDeact 
+                  ? `<button type="button" class="btn-sm btn-glow" style="background: rgba(16,185,129,0.25); color: #34d399; border: 1px solid rgba(16,185,129,0.5); font-weight: 700; padding: 4px 10px; font-size: 0.78rem; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;" onclick="handleReactivatePlant('${p.id}')" title="Reactivate plant for customer store"><i data-lucide="refresh-cw"></i> Reactivate</button>`
+                  : `<button type="button" class="btn-warning-xs" onclick="openDeactivateConfirmModal('${p.id}')" title="Deactivate plant and hide from customers"><i data-lucide="power"></i> Deactivate</button>`
+                }
+                <button type="button" class="btn-info-xs" onclick="openPlantHistoryModal('${p.id}')" title="View plant specifications and past order history"><i data-lucide="history"></i> History</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+  }
+
+  // 3B. Render Admin Deactivated Table
+  const adminDeactBody = document.getElementById('admin-deactivated-table-body');
+  if (adminDeactBody) {
+    if (deactivatedProducts.length === 0) {
+      adminDeactBody.innerHTML = `
+        <tr>
+          <td colspan="6" style="text-align: center; padding: 35px 20px; color: var(--text-muted);">
+            <i data-lucide="check-circle" style="width: 32px; height: 32px; color: #34d399; margin-bottom: 6px; opacity: 0.8;"></i>
+            <h4 style="color: #fff; margin-bottom: 4px; font-size: 1.05rem;">No Deactivated Plants</h4>
+            <p style="font-size: 0.85rem; margin: 0;">All botanical items are currently active and live in the customer store.</p>
+          </td>
+        </tr>
+      `;
+    } else {
+      adminDeactBody.innerHTML = deactivatedProducts.map(p => `
+        <tr class="plant-deactivated-row">
+          <td>
+            <img src="${resolveImage(p.image)}" class="adm-thumb" alt="${p.name}" />
+            <strong>${p.name}</strong>
+          </td>
+          <td><span class="tag-badge maglev">${p.category}</span></td>
+          <td>
+            <div style="display: flex; align-items: center; gap: 4px;">
+              <span style="color: var(--primary-emerald); font-weight: 700;">$</span>
+              <input type="number" step="0.01" id="adm-deact-rate-input-${p.id}" value="${Number(p.price).toFixed(2)}" style="width: 75px; padding: 4px 6px; font-size: 0.85rem; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 4px; color: #fff;" />
+            </div>
+          </td>
+          <td>
+            <div style="display: flex; align-items: center; gap: 4px;">
+              <input type="number" id="adm-deact-stock-input-${p.id}" value="${p.stock !== undefined ? p.stock : 10}" min="0" style="width: 65px; padding: 4px 6px; font-size: 0.85rem; background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); border-radius: 4px; color: #fff;" />
+              <button class="btn btn-xs btn-glow" onclick="handleUpdatePlantStockAndRate('${p.id}', 'adm-deact')">Save</button>
+            </div>
+          </td>
+          <td>
+            <span class="status-badge-deactivated" title="Plant is hidden from customers in shop"><span style="width:7px;height:7px;border-radius:50%;background:#fbbf24;display:inline-block;"></span> Deactivated</span>
+          </td>
+          <td>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <button type="button" class="btn-sm btn-glow" style="background: rgba(16,185,129,0.25); color: #34d399; border: 1px solid rgba(16,185,129,0.5); font-weight: 700; padding: 4px 10px; font-size: 0.78rem; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;" onclick="handleReactivatePlant('${p.id}')" title="Reactivate plant for customer store">
+                <i data-lucide="refresh-cw"></i> Reactivate
+              </button>
+              <button type="button" class="btn-info-xs" onclick="openPlantHistoryModal('${p.id}')" title="View plant specifications and past order history">
+                <i data-lucide="history"></i> History
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
   }
 
   // 4. Render Garden Revenue Table
@@ -1817,7 +2283,7 @@ function renderAdminDashboard() {
         <td><strong>${currentGarden.name}</strong></td>
         <td>${currentGarden.owner}</td>
         <td>${currentGarden.location}</td>
-        <td>${PRODUCTS.length} plants listed</td>
+        <td>${activeProducts.length} active (${PRODUCTS.length} total)</td>
         <td style="color: var(--primary-emerald); font-weight: 700;">$${totalRev.toFixed(2)}</td>
       </tr>
     `;
@@ -1971,23 +2437,391 @@ async function handleAdminAddGarden() {
   document.getElementById('add-garden-form').reset();
 }
 
-async function deleteAdminProduct(id) {
-  const idx = PRODUCTS.findIndex(p => p.id === id);
-  if (idx !== -1) {
-    const name = PRODUCTS[idx].name;
-    PRODUCTS.splice(idx, 1);
 
-    try {
-      await fetch(`${API_BASE}/products/${id}`, {
-        method: 'DELETE'
-      });
-    } catch (e) {}
+// =========================================================================
+// PLANT DEACTIVATION, REACTIVATION & ORDER HISTORY
+// =========================================================================
 
-    renderProducts();
-    renderAdminDashboard();
-    showToast(`Deleted <strong>${name}</strong> from catalog.`);
+function openDeactivateConfirmModal(id) {
+  const p = PRODUCTS.find(prod => prod.id === id);
+  if (!p) return;
+
+  state.pendingDeactivateId = id;
+  const modal = document.getElementById('deactivate-confirm-modal');
+  const preview = document.getElementById('deactivate-plant-preview');
+
+  if (preview) {
+    preview.innerHTML = `
+      <img src="${resolveImage(p.image)}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid var(--glass-border);" alt="${p.name}" />
+      <div style="flex: 1;">
+        <h4 style="color: #fff; font-size: 1.05rem; margin: 0 0 4px 0;">${p.name}</h4>
+        <div style="font-size: 0.82rem; color: var(--text-muted); display: flex; gap: 10px; flex-wrap: wrap;">
+          <span>Category: <strong style="color: #a7f3d0;">${p.category || 'indoor'}</strong></span>
+          <span>Fixed Rate: <strong style="color: var(--primary-emerald);">$${Number(p.price).toFixed(2)}</strong></span>
+          <span>Stock: <strong style="color: #fff;">${p.stock !== undefined ? p.stock : 10} units</strong></span>
+        </div>
+      </div>
+    `;
+  }
+
+  if (modal) {
+    modal.classList.remove('hidden');
+    if (window.lucide) window.lucide.createIcons();
   }
 }
+window.openDeactivateConfirmModal = openDeactivateConfirmModal;
+
+function closeDeactivateModal() {
+  state.pendingDeactivateId = null;
+  const modal = document.getElementById('deactivate-confirm-modal');
+  if (modal) modal.classList.add('hidden');
+}
+window.closeDeactivateModal = closeDeactivateModal;
+
+async function executePlantDeactivation() {
+  const id = state.pendingDeactivateId;
+  if (!id) return;
+
+  const p = PRODUCTS.find(prod => prod.id === id);
+  if (!p) return;
+
+  p.isActive = false;
+  p.status = 'deactivated';
+
+  try {
+    const res = await fetch(`${API_BASE}/products/${id}/deactivate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    });
+    if (!res.ok) {
+      await fetch(`${API_BASE}/products/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ is_active: false, status: 'deactivated' })
+      });
+    }
+  } catch (e) {
+    console.warn('Deactivated locally in frontend state:', e);
+  }
+
+  closeDeactivateModal();
+
+  // 1. Re-render customer page -> plant immediately removed from customer view
+  renderProducts();
+
+  // 2. Re-render gardener & admin dashboards
+  renderGardenerPortal();
+  renderAdminDashboard();
+
+  // 3. Switch to Deactivated Page
+  switchAdminTab('deactivated');
+  switchGardenerTab('deactivated');
+
+  showToast(`Plant <strong>${p.name}</strong> has been deactivated and moved to the Deactivated Page. Removed from customer shop.`);
+}
+window.executePlantDeactivation = executePlantDeactivation;
+
+async function handleReactivatePlant(id) {
+  const p = PRODUCTS.find(prod => prod.id === id);
+  if (!p) return;
+
+  p.isActive = true;
+  p.status = 'active';
+
+  try {
+    const res = await fetch(`${API_BASE}/products/${id}/activate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    });
+    if (!res.ok) {
+      await fetch(`${API_BASE}/products/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ is_active: true, status: 'active' })
+      });
+    }
+  } catch (e) {
+    console.warn('Reactivated locally in frontend state:', e);
+  }
+
+  renderProducts();
+  renderGardenerPortal();
+  renderAdminDashboard();
+
+  switchAdminTab('products');
+  switchGardenerTab('inventory');
+
+  showToast(`Plant <strong>${p.name}</strong> reactivated! It is now live in the customer shop.`);
+}
+window.handleReactivatePlant = handleReactivatePlant;
+
+function deleteAdminProduct(id) {
+  openDeactivateConfirmModal(id);
+}
+window.deleteAdminProduct = deleteAdminProduct;
+
+async function openPlantHistoryModal(id) {
+  const p = PRODUCTS.find(prod => prod.id === id);
+  if (!p) return;
+
+  const modal = document.getElementById('plant-history-modal');
+  if (!modal) return;
+
+  const headerEl = document.getElementById('plant-history-header');
+  const metricsEl = document.getElementById('plant-history-metrics');
+  const contentEl = document.getElementById('plant-history-content');
+  const footerEl = document.getElementById('plant-history-footer');
+
+  if (contentEl) {
+    contentEl.innerHTML = `<div style="text-align: center; padding: 40px; color: var(--text-muted);"><i data-lucide="loader" class="spin"></i> Loading botanical history and sales records...</div>`;
+    if (window.lucide) window.lucide.createIcons();
+  }
+  modal.classList.remove('hidden');
+
+  let historyData = null;
+  try {
+    const res = await fetch(`${API_BASE}/products/${id}/history`);
+    if (res.ok) {
+      historyData = await res.json();
+    }
+  } catch (e) { }
+
+  const isDeactivated = (p.isActive === false || p.status === 'deactivated');
+  const matchingOrders = (state.orders || []).filter(o => {
+    if (o.items && Array.isArray(o.items) && o.items.length > 0) {
+      return o.items.some(it => it.productId === p.id || (it.productName && it.productName.trim().toLowerCase() === p.name.trim().toLowerCase()));
+    }
+    return (o.productName && o.productName.trim().toLowerCase().includes(p.name.trim().toLowerCase()));
+  });
+
+  const backendHistory = (historyData && historyData.history) ? historyData.history : [];
+  
+  let totalUnits = 0;
+  let totalRevenue = 0;
+
+  if (backendHistory.length > 0) {
+    totalUnits = historyData.stats.totalUnitsSold;
+    totalRevenue = historyData.stats.totalRevenue;
+  } else {
+    matchingOrders.forEach(o => {
+      let q = 1;
+      let amt = Number(o.total || p.price);
+      if (o.items && Array.isArray(o.items)) {
+        const item = o.items.find(it => it.productId === p.id || (it.productName && it.productName.trim().toLowerCase() === p.name.trim().toLowerCase()));
+        if (item) {
+          q = Number(item.quantity || 1);
+          amt = Number(item.total ?? (item.price * q));
+        }
+      }
+      totalUnits += q;
+      totalRevenue += amt;
+    });
+  }
+
+  // 1. Header
+  if (headerEl) {
+    headerEl.innerHTML = `
+      <img src="${resolveImage(p.image)}" style="width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--glass-border);" alt="${p.name}" />
+      <div style="flex: 1;">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <h3 style="color: #fff; font-size: 1.3rem; margin: 0;">${p.name}</h3>
+          ${isDeactivated 
+            ? `<span class="status-badge-deactivated"><span style="width:7px;height:7px;border-radius:50%;background:#fbbf24;"></span> Deactivated (Hidden from Customer View)</span>`
+            : `<span class="status-badge-active"><span style="width:7px;height:7px;border-radius:50%;background:#34d399;"></span> Active in Customer Store</span>`
+          }
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 4px 0 0 0;">
+          Category: <strong style="color: #a7f3d0;">${p.category}</strong> | Garden: <strong style="color: #fff;">${p.gardenName || 'Plantiko Bio-Garden'}</strong> | Gardener: <strong style="color: #fff;">${p.gardenerName || 'Master Kenji'}</strong>
+        </p>
+      </div>
+    `;
+  }
+
+  // 2. Metrics Grid
+  if (metricsEl) {
+    metricsEl.innerHTML = `
+      <div class="admin-metric-card">
+        <span class="m-lbl">Current Fixed Rate</span>
+        <span class="m-val" style="color: var(--primary-emerald);">$${Number(p.price).toFixed(2)}</span>
+      </div>
+      <div class="admin-metric-card">
+        <span class="m-lbl">Remaining Stock</span>
+        <span class="m-val" style="color: #fff;">${p.stock !== undefined ? p.stock : 10}</span>
+      </div>
+      <div class="admin-metric-card">
+        <span class="m-lbl">Total Units Sold</span>
+        <span class="m-val" style="color: #60a5fa;">${totalUnits}</span>
+      </div>
+      <div class="admin-metric-card">
+        <span class="m-lbl">Historical Revenue</span>
+        <span class="m-val" style="color: var(--primary-emerald);">$${Number(totalRevenue).toFixed(2)}</span>
+      </div>
+    `;
+  }
+
+  // 3. Content: Specifications + Order History
+  const ordersToDisplay = backendHistory.length > 0 ? backendHistory : matchingOrders.map(o => {
+    let q = 1;
+    let amt = Number(o.total || p.price);
+    if (o.items && Array.isArray(o.items)) {
+      const item = o.items.find(it => it.productId === p.id || (it.productName && it.productName.trim().toLowerCase() === p.name.trim().toLowerCase()));
+      if (item) {
+        q = Number(item.quantity || 1);
+        amt = Number(item.total ?? (item.price * q));
+      }
+    }
+    return {
+      orderId: o.id,
+      customer: o.customer,
+      customerPhone: o.customerPhone || '',
+      date: o.date,
+      quantity: q,
+      amount: amt,
+      orderStatus: o.status,
+      paymentMethod: o.paymentMethod || 'Card',
+      paymentStatus: o.paymentStatus || 'Paid',
+      gardenerNote: o.gardenerNote || ''
+    };
+  });
+
+  if (contentEl) {
+    contentEl.innerHTML = `
+      <!-- Preserved Botanical Specifications -->
+      <div class="plant-spec-card">
+        <h4 style="color: #fff; font-size: 0.95rem; margin: 0 0 10px 0; display: flex; align-items: center; gap: 6px;">
+          <i data-lucide="file-text" style="width: 16px; height: 16px; color: var(--primary-emerald);"></i> Preserved Plant Data & Specifications
+        </h4>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; font-size: 0.83rem;">
+          <div><span style="color: var(--text-muted);">Feature Badge:</span> <strong>${p.badge || 'Zero-G MagLev'}</strong></div>
+          <div><span style="color: var(--text-muted);">Levitation Stability:</span> <strong>${p.levitationStability || '99.9% Quantum Lock'}</strong></div>
+          <div><span style="color: var(--text-muted);">Light Needs:</span> <strong>${p.light || 'Bright indirect'}</strong></div>
+          <div><span style="color: var(--text-muted);">Watering Schedule:</span> <strong>${p.water || 'Auto-misting'}</strong></div>
+          <div><span style="color: var(--text-muted);">Dimensions:</span> <strong>${p.dimensions || '30cm x 30cm'}</strong></div>
+          <div><span style="color: var(--text-muted);">Pet Safety:</span> <strong>${p.pet === 'safe' ? 'Pet Safe' : 'Standard'}</strong></div>
+        </div>
+        ${p.description ? `
+          <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.82rem; color: #cbd5e1;">
+            <span style="color: var(--text-muted);">Description & Care Tips:</span> ${p.description}
+          </div>
+        ` : ''}
+      </div>
+
+      <!-- Past Customer Orders History -->
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <h4 style="color: #fff; font-size: 0.95rem; margin: 0; display: flex; align-items: center; gap: 6px;">
+            <i data-lucide="history" style="width: 16px; height: 16px; color: #60a5fa;"></i> Customer Order History (${ordersToDisplay.length})
+          </h4>
+          <span style="font-size: 0.78rem; color: var(--text-muted);">All historical purchases containing this plant</span>
+        </div>
+
+        ${ordersToDisplay.length === 0 ? `
+          <div style="text-align: center; padding: 25px 15px; background: rgba(255,255,255,0.02); border-radius: 8px; border: 1px dashed var(--glass-border); color: var(--text-muted); font-size: 0.85rem;">
+            <i data-lucide="package-open" style="width: 32px; height: 32px; margin-bottom: 6px; opacity: 0.6;"></i>
+            <div>No previous customer orders recorded for this botanical.</div>
+            <div style="font-size: 0.78rem; margin-top: 4px;">All plant specifications and gardener details are safely archived above.</div>
+          </div>
+        ` : `
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Qty</th>
+                  <th>Subtotal</th>
+                  <th>Order Status</th>
+                  <th>Payment</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${ordersToDisplay.map(ord => {
+                  const tagClass = getStatusTagClass(ord.orderStatus);
+                  return `
+                    <tr>
+                      <td><strong style="color: var(--primary-emerald);">${ord.orderId}</strong></td>
+                      <td>
+                        <strong>${ord.customer}</strong>
+                        ${ord.customerPhone ? `<div style="font-size: 0.75rem; color: var(--text-muted);">${ord.customerPhone}</div>` : ''}
+                      </td>
+                      <td><span style="font-size: 0.8rem; color: var(--text-muted);">${ord.date}</span></td>
+                      <td><strong>${ord.quantity}</strong></td>
+                      <td><strong style="color: var(--primary-emerald);">$${Number(ord.amount).toFixed(2)}</strong></td>
+                      <td><span class="status-tag ${tagClass}" style="font-size: 0.72rem;">${ord.orderStatus}</span></td>
+                      <td><span style="font-size: 0.78rem; color: var(--text-muted);">${ord.paymentMethod} (${ord.paymentStatus})</span></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  // 4. Footer
+  if (footerEl) {
+    footerEl.innerHTML = `
+      <div>
+        ${isDeactivated ? `
+          <button type="button" class="btn btn-sm btn-glow" style="background: rgba(16,185,129,0.25); color: #34d399; border: 1px solid rgba(16,185,129,0.5); font-weight: 700;" onclick="handleReactivatePlant('${p.id}'); closePlantHistoryModal();">
+            <i data-lucide="refresh-cw"></i> Reactivate Plant for Customer Store
+          </button>
+        ` : `
+          <button type="button" class="btn btn-warning-xs" onclick="closePlantHistoryModal(); openDeactivateConfirmModal('${p.id}');">
+            <i data-lucide="power"></i> Deactivate Plant
+          </button>
+        `}
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="closePlantHistoryModal()">
+        Close
+      </button>
+    `;
+  }
+
+  if (window.lucide) window.lucide.createIcons();
+}
+window.openPlantHistoryModal = openPlantHistoryModal;
+
+function closePlantHistoryModal() {
+  const modal = document.getElementById('plant-history-modal');
+  if (modal) modal.classList.add('hidden');
+}
+window.closePlantHistoryModal = closePlantHistoryModal;
+
+function setGardenerPlantFilter(filter) {
+  state.gardenerPlantFilter = filter;
+  ['all', 'active', 'deactivated'].forEach(f => {
+    const btn = document.getElementById(`g-filter-${f}`);
+    if (btn) btn.classList.toggle('active', f === filter);
+  });
+  renderGardenerPortal();
+}
+window.setGardenerPlantFilter = setGardenerPlantFilter;
+
+function setAdminPlantFilter(filter) {
+  state.adminPlantFilter = filter;
+  ['all', 'active', 'deactivated'].forEach(f => {
+    const btn = document.getElementById(`adm-filter-${f}`);
+    if (btn) btn.classList.toggle('active', f === filter);
+  });
+  renderAdminDashboard();
+}
+window.setAdminPlantFilter = setAdminPlantFilter;
+
+function handleInitialUrlNavigation() {
+  const hash = window.location.hash;
+  const path = window.location.pathname;
+  if (hash === '#deactivated' || path.includes('/deactivated')) {
+    setTimeout(() => {
+      switchAdminTab('deactivated');
+      switchGardenerTab('deactivated');
+    }, 150);
+  }
+}
+
 
 async function toggleOrderStatus(orderId) {
   const o = state.orders.find(ord => ord.id === orderId);
@@ -1996,12 +2830,37 @@ async function toggleOrderStatus(orderId) {
     localStorage.setItem('plantiko_orders', JSON.stringify(state.orders));
 
     try {
-      await fetch(`${API_BASE}/orders/${orderId}/status`, {
+      const encodedId = encodeURIComponent(orderId);
+      const res = await fetch(`${API_BASE}/orders/${encodedId}/status`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: o.status })
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': getCsrfToken()
+        },
+        body: JSON.stringify({ id: orderId, status: o.status })
       });
-    } catch (e) {}
+      if (!res.ok) {
+        await fetch(`${API_BASE}/orders`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken()
+          },
+          body: JSON.stringify({ id: orderId, status: o.status })
+        });
+      }
+    } catch (e) {
+      try {
+        await fetch(`${API_BASE}/orders`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken()
+          },
+          body: JSON.stringify({ id: orderId, status: o.status })
+        });
+      } catch (err) {}
+    }
 
     renderAdminDashboard();
     showToast(`Updated status for ${o.id}`);
@@ -2014,6 +2873,8 @@ function openQuickView(productId) {
   if (!p) return;
 
   const isWish = state.wishlist.has(p.id);
+  const currentStock = p.stock !== undefined ? Number(p.stock) : 10;
+  const isOutOfStock = currentStock <= 0;
 
   quickviewContent.innerHTML = `
     <div class="qv-img-box">
@@ -2021,7 +2882,10 @@ function openQuickView(productId) {
     </div>
 
     <div class="qv-details">
-      <span class="product-category">${p.category}</span>
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+        <span class="product-category">${p.category}</span>
+        ${isOutOfStock ? '<span class="tag-badge out-of-stock">Out of Stock</span>' : ''}
+      </div>
       <h2>${p.name}</h2>
 
       <div class="product-rating" style="margin-bottom: 12px;">
@@ -2037,13 +2901,21 @@ function openQuickView(productId) {
         <div><strong>Dimensions:</strong> ${p.dimensions}</div>
         <div><strong>Light Specs:</strong> ${p.light.toUpperCase()} Light</div>
         <div><strong>Watering:</strong> ${p.water.toUpperCase()}</div>
+        <div><strong>Stock Status:</strong> ${isOutOfStock ? '<span style="color:#f87171; font-weight:600;">Out of Stock (0 units)</span>' : `<span style="color:var(--primary-emerald); font-weight:500;">${currentStock} units available</span>`}</div>
       </div>
 
       <div style="display: flex; gap: 14px; align-items: center; margin-top: 24px;">
-        <button class="btn btn-primary btn-glow" style="flex-grow: 1;" onclick="addToCart('${p.id}'); closeModals();">
-          <i data-lucide="shopping-bag"></i>
-          <span>Add to Cart</span>
-        </button>
+        ${isOutOfStock ? `
+          <button class="btn btn-secondary disabled out-of-stock" style="flex-grow: 1; cursor: not-allowed;" disabled title="Currently out of stock">
+            <i data-lucide="slash"></i>
+            <span>Out of Stock</span>
+          </button>
+        ` : `
+          <button class="btn btn-primary btn-glow" style="flex-grow: 1;" onclick="addToCart('${p.id}'); closeModals();">
+            <i data-lucide="shopping-bag"></i>
+            <span>Add to Cart</span>
+          </button>
+        `}
         <button class="icon-btn" onclick="toggleWishlist('${p.id}'); openQuickView('${p.id}');">
           <i data-lucide="heart" ${isWish ? 'fill="currentColor"' : ''}></i>
         </button>
@@ -2076,6 +2948,7 @@ function evaluateQuiz() {
   const pet = document.querySelector('.quiz-btn.active[data-param="pet"]')?.dataset.val || 'safe';
 
   let match = PRODUCTS.find(p => p.pet === pet && p.light === light) || PRODUCTS[0];
+  const isMatchOutOfStock = match.stock !== undefined && Number(match.stock) <= 0;
 
   quizRecommendedCard.innerHTML = `
     <div class="product-card" style="margin:0;">
@@ -2088,7 +2961,13 @@ function evaluateQuiz() {
         <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">Matched for ${light} light & ${pet === 'safe' ? 'Pet safe spaces' : 'General care'}.</p>
         <div class="product-footer">
           <span class="price-tag">$${match.price.toFixed(2)}</span>
-          <button class="add-cart-btn" onclick="addToCart('${match.id}')">Add to Cart</button>
+          ${isMatchOutOfStock ? `
+            <button class="add-cart-btn disabled out-of-stock" disabled title="Out of Stock">
+              <span>Out of Stock</span>
+            </button>
+          ` : `
+            <button class="add-cart-btn" onclick="addToCart('${match.id}')">Add to Cart</button>
+          `}
         </div>
       </div>
     </div>
@@ -2160,7 +3039,7 @@ function renderProfile() {
     email: 'alex@plantiko.com',
     role: 'customer',
     points: 1450,
-    status: 'Zero-G Pioneer Member'
+    status: 'Indoor Pioneer Member'
   };
 
   // Find customer's orders (matching customer name, email, or all orders if guest/admin)
@@ -2398,7 +3277,7 @@ function renderCustomerOrdersPage() {
     const tagClass = getStatusTagClass(mostRecentOrder.status);
 
     let statusExplanation = "Your plant order has been recorded and transmitted to the garden master.";
-    let estDelivery = "Estimated Zero-G Express Delivery: 24 - 48 Hours";
+    let estDelivery = "Estimated Express Delivery: 24 - 48 Hours";
     if (stageIdx === 2) {
       statusExplanation = "Gardener has carefully packed your levitating plant with zero-g protective foam and misting core.";
       estDelivery = "Estimated Delivery: Within 24 Hours";
@@ -2827,7 +3706,7 @@ function renderCustomerOrderDetails(orderId, container) {
   const tagClass = getStatusTagClass(o.status);
 
   let statusExplanation = "Your plant order has been recorded and transmitted to the garden master.";
-  let estDelivery = "Estimated Zero-G Express Delivery: 24 - 48 Hours";
+  let estDelivery = "Estimated Express Delivery: 24 - 48 Hours";
   if (stageIdx === 2) {
     statusExplanation = "Gardener has carefully packed your levitating plant with zero-g protective foam and misting core.";
     estDelivery = "Estimated Delivery: Within 24 Hours";
@@ -2968,7 +3847,7 @@ function renderCustomerOrderDetails(orderId, container) {
       </div>
       <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px;">
         <span>Shipping Fee</span>
-        <span>${o.shippingFee && o.shippingFee > 0 ? `$${o.shippingFee.toFixed(2)}` : 'FREE Zero-G Shipping'}</span>
+        <span>${o.shippingFee && o.shippingFee > 0 ? `$${o.shippingFee.toFixed(2)}` : 'FREE Indoor Shipping'}</span>
       </div>
       ${o.discount && o.discount > 0 ? `
         <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--primary-emerald); margin-bottom: 6px;">
@@ -2986,8 +3865,8 @@ function renderCustomerOrderDetails(orderId, container) {
 
 // --- 17. Event Listeners Setup ---
 function setupEventListeners() {
-  cartBtn.addEventListener('click', () => cartDrawer.classList.remove('hidden'));
-  cartClose.addEventListener('click', () => cartDrawer.classList.add('hidden'));
+  cartBtn?.addEventListener('click', () => cartDrawer?.classList.remove('hidden'));
+  cartClose?.addEventListener('click', () => cartDrawer?.classList.add('hidden'));
 
   wishlistBtn?.addEventListener('click', openWishlistModal);
   document.getElementById('nav-wishlist-link')?.addEventListener('click', (e) => {
@@ -2996,34 +3875,34 @@ function setupEventListeners() {
   });
   wishlistClose?.addEventListener('click', () => wishlistModal?.classList.add('hidden'));
 
-  profileBtn.addEventListener('click', () => {
+  profileBtn?.addEventListener('click', () => {
     renderProfile();
-    profileModal.classList.remove('hidden');
+    profileModal?.classList.remove('hidden');
   });
-  profileClose.addEventListener('click', () => profileModal.classList.add('hidden'));
+  profileClose?.addEventListener('click', () => profileModal?.classList.add('hidden'));
 
-  loginNavBtn.addEventListener('click', () => loginModal.classList.remove('hidden'));
-  loginClose.addEventListener('click', () => loginModal.classList.add('hidden'));
+  loginNavBtn?.addEventListener('click', () => loginModal?.classList.remove('hidden'));
+  loginClose?.addEventListener('click', () => loginModal?.classList.add('hidden'));
   logoutNavBtn?.addEventListener('click', logoutUser);
 
-  navAdminLink.addEventListener('click', (e) => {
-    e.preventDefault();
-    openAdminDashboard();
-  });
-  adminClose?.addEventListener('click', () => adminModal?.classList.add('hidden'));
-
-  navGardenerLink.addEventListener('click', (e) => {
+  navAdminLink?.addEventListener('click', (e) => {
     e.preventDefault();
     openGardenerPortal();
   });
-  gardenerClose?.addEventListener('click', () => gardenerModal.classList.add('hidden'));
+  adminClose?.addEventListener('click', () => adminModal?.classList.add('hidden'));
 
-  quickviewClose.addEventListener('click', () => quickviewModal.classList.add('hidden'));
-  checkoutClose.addEventListener('click', () => checkoutModal.classList.add('hidden'));
-  checkoutFinishBtn.addEventListener('click', () => closeModals());
+  navGardenerLink?.addEventListener('click', (e) => {
+    e.preventDefault();
+    openGardenerPortal();
+  });
+  gardenerClose?.addEventListener('click', () => gardenerModal?.classList.add('hidden'));
 
-  if (demoVideoBtn) demoVideoBtn.addEventListener('click', () => videoModal.classList.remove('hidden'));
-  if (videoClose) videoClose.addEventListener('click', () => videoModal.classList.add('hidden'));
+  quickviewClose?.addEventListener('click', () => quickviewModal?.classList.add('hidden'));
+  checkoutClose?.addEventListener('click', () => checkoutModal?.classList.add('hidden'));
+  checkoutFinishBtn?.addEventListener('click', () => closeModals());
+
+  if (demoVideoBtn) demoVideoBtn.addEventListener('click', () => videoModal?.classList.remove('hidden'));
+  if (videoClose) videoClose.addEventListener('click', () => videoModal?.classList.add('hidden'));
 
   if (navOrdersLink) {
     navOrdersLink.addEventListener('click', (e) => {
@@ -3051,7 +3930,9 @@ function setupEventListeners() {
   }
 
   // Close overlays on clicking background backdrop
-  [cartDrawer, wishlistModal, quickviewModal, profileModal, customerOrdersModal, loginModal, gardenerModal, checkoutModal, videoModal].forEach(overlay => {
+  const deactModal = document.getElementById('deactivate-confirm-modal');
+  const histModal = document.getElementById('plant-history-modal');
+  [cartDrawer, wishlistModal, quickviewModal, profileModal, customerOrdersModal, loginModal, gardenerModal, checkoutModal, videoModal, deactModal, histModal].forEach(overlay => {
     if (overlay) {
       overlay.addEventListener('click', (e) => {
         if (e.target === overlay && overlay !== entryGateModal) {
@@ -3108,61 +3989,63 @@ function setupEventListeners() {
   });
 
   // Search Bar Auto-Complete
-  searchInput.addEventListener('input', (e) => {
+  searchInput?.addEventListener('input', (e) => {
     state.searchQuery = e.target.value.trim();
     if (state.searchQuery.length > 0) {
-      searchClear.classList.remove('hidden');
+      searchClear?.classList.remove('hidden');
       showSearchSuggestions(state.searchQuery);
     } else {
-      searchClear.classList.add('hidden');
-      searchSuggestions.classList.add('hidden');
+      searchClear?.classList.add('hidden');
+      searchSuggestions?.classList.add('hidden');
     }
     renderProducts();
   });
 
-  searchClear.addEventListener('click', () => {
-    searchInput.value = '';
+  searchClear?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
     state.searchQuery = '';
-    searchClear.classList.add('hidden');
-    searchSuggestions.classList.add('hidden');
+    searchClear?.classList.add('hidden');
+    searchSuggestions?.classList.add('hidden');
     renderProducts();
   });
 
   // Sort & Category Selection
-  sortSelect.addEventListener('change', (e) => {
-    state.sortBy = e.target.value;
-    renderProducts();
+  sortSelect?.addEventListener('change', (e) => {
+    handleSortChange(e.target.value);
   });
 
-  categoryPills.addEventListener('click', (e) => {
+  categoryPills?.addEventListener('click', (e) => {
     const pill = e.target.closest('.cat-pill');
     if (!pill) return;
-    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
-    pill.classList.add('active');
-    state.category = pill.dataset.category;
-    renderProducts();
+    const cat = pill.dataset.category || 'all';
+    selectCategory(cat);
   });
 
   // Promo Code Engine
-  document.getElementById('promo-apply-btn').addEventListener('click', () => {
-    const promoVal = document.getElementById('promo-input').value.trim().toUpperCase();
+  document.getElementById('promo-apply-btn')?.addEventListener('click', () => {
+    const promoInput = document.getElementById('promo-input');
+    const promoVal = promoInput ? promoInput.value.trim().toUpperCase() : '';
     const promoMsg = document.getElementById('promo-msg');
     if (promoVal === 'ANTIGRAVITY10' || promoVal === 'PLANTIKO10') {
       state.appliedPromo = promoVal;
-      promoMsg.className = 'promo-msg success';
-      promoMsg.textContent = '✓ 10% Plantiko discount applied!';
+      if (promoMsg) {
+        promoMsg.className = 'promo-msg success';
+        promoMsg.textContent = '✓ 10% Plantiko discount applied!';
+      }
       updateCartUI();
     } else {
-      promoMsg.className = 'promo-msg error';
-      promoMsg.textContent = 'Invalid promo code. Try: PLANTIKO10';
+      if (promoMsg) {
+        promoMsg.className = 'promo-msg error';
+        promoMsg.textContent = 'Invalid promo code. Try: PLANTIKO10';
+      }
     }
   });
 
   // Checkout Launch
-  checkoutBtn.addEventListener('click', openCheckoutModal);
+  checkoutBtn?.addEventListener('click', openCheckoutModal);
 
   // Wishlist card delegation
-  productGrid.addEventListener('click', (e) => {
+  productGrid?.addEventListener('click', (e) => {
     const wishToggle = e.target.closest('.wishlist-toggle');
     if (wishToggle) {
       e.preventDefault();
@@ -3176,8 +4059,9 @@ function setupEventListeners() {
   document.getElementById('newsletter-btn')?.addEventListener('click', () => {
     const email = document.getElementById('newsletter-input')?.value;
     if (email && email.includes('@')) {
-      showToast('Thank you for subscribing to Zero-G Drops!');
-      document.getElementById('newsletter-input').value = '';
+      showToast('Thank you for subscribing to Indoor Drops!');
+      const input = document.getElementById('newsletter-input');
+      if (input) input.value = '';
     } else {
       showToast('Please enter a valid email address.');
     }
@@ -3190,23 +4074,25 @@ function setupEventListeners() {
 }
 
 function showSearchSuggestions(query) {
-  const matches = PRODUCTS.filter(p => p.name.toLowerCase().includes(query.toLowerCase())).slice(0, 4);
+  const q = (query || '').toLowerCase().trim();
+  const matches = PRODUCTS.filter(p => (p.isActive !== false && p.status !== 'deactivated' && p.is_active !== false) && (p.name || '').toLowerCase().includes(q)).slice(0, 4);
   if (matches.length === 0) {
-    searchSuggestions.classList.add('hidden');
+    searchSuggestions?.classList.add('hidden');
     return;
   }
 
-  searchSuggestions.innerHTML = matches.map(m => `
-    <div class="search-item" onclick="openQuickView('${m.id}'); searchSuggestions.classList.add('hidden');">
-      <img src="${resolveImage(m.image)}" alt="${m.name}" />
-      <div class="search-item-info">
-        <strong>${m.name}</strong>
-        <span>$${m.price.toFixed(2)}</span>
+  if (searchSuggestions) {
+    searchSuggestions.innerHTML = matches.map(m => `
+      <div class="search-item" onclick="openQuickView('${m.id}'); searchSuggestions?.classList.add('hidden');">
+        <img src="${resolveImage(m.image)}" alt="${m.name}" />
+        <div class="search-item-info">
+          <strong>${m.name}</strong>
+          <span>$${Number(m.price || 0).toFixed(2)}</span>
+        </div>
       </div>
-    </div>
-  `).join('');
-
-  searchSuggestions.classList.remove('hidden');
+    `).join('');
+    searchSuggestions.classList.remove('hidden');
+  }
 }
 
 function closeModals() {

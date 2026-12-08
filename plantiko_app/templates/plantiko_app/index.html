@@ -48,7 +48,7 @@
       if (loginRoleSelect) loginRoleSelect.value = (role === 'gardener' || role === 'admin') ? 'gardener' : 'customer';
 
       var regRoleSelect = document.getElementById('reg-role');
-      if (regRoleSelect) regRoleSelect.value = (role === 'gardener' || role === 'admin') ? 'gardener' : 'customer';
+      if (regRoleSelect) regRoleSelect.value = 'customer';
 
       openAuthTab(mode || 'login');
     }
@@ -67,7 +67,7 @@
           <i data-lucide="sparkles"></i>
         </div>
         <span class="logo-text">Plan<span class="highlight">Tiko</span></span>
-        <span class="badge-zero-g">Zero-G</span>
+        <span class="badge-zero-g">INDOOR</span>
       </a>
 
       <nav class="nav-links" id="nav-links">
@@ -79,6 +79,9 @@
         <a href="#" id="nav-wishlist-link" class="nav-item customer-nav-item"><i data-lucide="heart" style="width: 14px; height: 14px; margin-right: 4px;"></i> Wishlist</a>
         <a href="#" id="nav-orders-link" class="nav-item customer-nav-item"><i data-lucide="package" style="width: 14px; height: 14px; margin-right: 4px;"></i> My Orders <span id="nav-orders-count" class="badge-sm hidden">0</span></a>
         <a href="#" id="nav-admin-link" class="nav-item gardener-nav-tag hidden"><i data-lucide="sprout" style="width: 14px; height: 14px; margin-right: 4px;"></i> Gardener Portal</a>
+        <button type="button" id="nav-logout-btn" class="nav-item logout-nav-item hidden" onclick="logoutUser()" style="background: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-size: 0.95rem; font-weight: 500;">
+          <i data-lucide="log-out" style="width: 14px; height: 14px;"></i> Logout
+        </button>
       </nav>
 
       <div class="nav-actions">
@@ -107,8 +110,11 @@
           <i data-lucide="log-in" style="width: 16px; height: 16px;" id="login-nav-icon"></i>
           <span id="user-nav-label">Login</span>
         </button>
-        <button id="logout-nav-btn" class="btn btn-secondary btn-xs hidden" title="Logout" style="padding: 6px 10px;">
-          <i data-lucide="log-out" style="width: 14px; height: 14px;"></i>
+
+        <!-- Dedicated Logout Button -->
+        <button id="logout-nav-btn" class="btn nav-logout-btn hidden" title="Logout of Account" onclick="logoutUser()">
+          <i data-lucide="log-out" style="width: 16px; height: 16px;"></i>
+          <span>Logout</span>
         </button>
 
         <button id="profile-btn" class="icon-btn hidden" title="User Profile">
@@ -124,7 +130,7 @@
   </header>
 
   <!-- Customer Storefront View -->
-  <div id="customer-view">
+  <div id="customer-view" class="{% if active_tab == 'admin' %}hidden{% endif %}">
     <main id="storefront-main">
     <!-- Hero Section -->
     <section id="hero" class="hero-section">
@@ -141,7 +147,7 @@
           </h1>
 
           <p class="hero-subtitle">
-            Experience zero-gravity botanical luxury. Self-levitating indoor plants, smart magnetic habitats, and automated moisture misting designed for futuristic living.
+            Experience Indoor botanical luxury. Self-levitating indoor plants, smart magnetic habitats, and automated moisture misting designed for futuristic living.
           </p>
 
           <div class="hero-buttons">
@@ -151,7 +157,7 @@
             </a>
             <button id="demo-video-btn" class="btn btn-secondary glass-btn">
               <i data-lucide="play-circle"></i>
-              <span>Watch Zero-G Demo</span>
+              <span>Watch Indoor Demo</span>
             </button>
           </div>
 
@@ -159,7 +165,7 @@
           <div class="hero-stats">
             <div class="stat-item">
               <span class="stat-number">15,000+</span>
-              <span class="stat-label">Zero-G Plants Delivered</span>
+              <span class="stat-label">Indoor Plants Delivered</span>
             </div>
             <div class="stat-divider"></div>
             <div class="stat-item">
@@ -184,7 +190,7 @@
             
             <!-- Floating Plant Image -->
             <div class="floating-plant-wrapper">
-              <img src="/static/plantiko_app/assets/monstera.png" alt="Floating Monstera Deliciosa" class="floating-plant-img" id="hero-plant-img" />
+              <img src="https://m.media-amazon.com/images/I/61RSHZPZ30L._AC_UF1000,1000_QL80_.jpg" alt="Floating Monstera Deliciosa" class="floating-plant-img" id="hero-plant-img" />
               
               <!-- Floating Interactive Hud Badges -->
               <div class="hud-badge hud-1">
@@ -235,31 +241,31 @@
         </div>
 
         <div class="category-pills" id="category-pills">
-          <button class="cat-pill active" data-category="all">
+          <button type="button" class="cat-pill active" data-category="all" onclick="selectCategory('all')">
             <i data-lucide="grid"></i>
             <span>All Products</span>
           </button>
-          <button class="cat-pill" data-category="indoor">
+          <button type="button" class="cat-pill" data-category="indoor" onclick="selectCategory('indoor')">
             <i data-lucide="home"></i>
             <span>Indoor Plants</span>
           </button>
-          <button class="cat-pill" data-category="succulents">
+          <button type="button" class="cat-pill" data-category="succulents" onclick="selectCategory('succulents')">
             <i data-lucide="sun"></i>
             <span>Succulents</span>
           </button>
-          <button class="cat-pill" data-category="flowering">
+          <button type="button" class="cat-pill" data-category="flowering" onclick="selectCategory('flowering')">
             <i data-lucide="flower-2"></i>
             <span>Flowering Plants</span>
           </button>
-          <button class="cat-pill" data-category="outdoor">
+          <button type="button" class="cat-pill" data-category="outdoor" onclick="selectCategory('outdoor')">
             <i data-lucide="trees"></i>
             <span>Outdoor & Bonsai</span>
           </button>
-          <button class="cat-pill" data-category="pots">
+          <button type="button" class="cat-pill" data-category="pots" onclick="selectCategory('pots')">
             <i data-lucide="box"></i>
             <span>Smart Pots & Bases</span>
           </button>
-          <button class="cat-pill" data-category="accessories">
+          <button type="button" class="cat-pill" data-category="accessories" onclick="selectCategory('accessories')">
             <i data-lucide="wrench"></i>
             <span>Care & Accessories</span>
           </button>
@@ -275,7 +281,7 @@
           
           <div class="filter-sort-group">
             <label for="sort-select" class="sort-label">Sort By:</label>
-            <select id="sort-select" class="glass-select">
+            <select id="sort-select" class="glass-select" onchange="handleSortChange(this.value)">
               <option value="featured">Featured / Popular</option>
               <option value="price-low">Price: Low to High</option>
               <option value="price-high">Price: High to Low</option>
@@ -299,7 +305,7 @@
             <div class="care-intro">
               <span class="section-tag">Interactive AI Assistant</span>
               <h2 class="section-title">Find Your Perfect Levitating Plant</h2>
-              <p>Not sure which zero-gravity species fits your space? Select your room's light levels and care availability to get instant recommendations.</p>
+              <p>Not sure which indoor species fits your space? Select your room's light levels and care availability to get instant recommendations.</p>
               
               <form id="plant-quiz-form" class="quiz-form">
                 <div class="quiz-step">
@@ -441,14 +447,14 @@
       <div class="drawer-header">
         <div class="drawer-title">
           <i data-lucide="shopping-bag"></i>
-          <h2>Your Zero-G Cart</h2>
+          <h2>Your Indoor Cart</h2>
           <span id="drawer-cart-count" class="cart-pill-count">0 items</span>
         </div>
         <button id="cart-close" class="close-btn">&times;</button>
       </div>
 
       <div class="shipping-meter">
-        <div class="meter-text" id="meter-text">Add $99 more for Free Zero-G Delivery</div>
+        <div class="meter-text" id="meter-text">Add $99 more for Free Indoor Delivery</div>
         <div class="meter-bar"><div id="meter-progress" class="meter-fill" style="width: 35%;"></div></div>
       </div>
 
@@ -469,7 +475,7 @@
             <span id="cart-subtotal">$0.00</span>
           </div>
           <div class="summary-row">
-            <span>Estimated Zero-G Shipping</span>
+            <span>Estimated Indoor Shipping</span>
             <span id="cart-shipping">$0.00</span>
           </div>
           <div class="summary-row discount-row hidden" id="discount-row">
@@ -549,7 +555,7 @@
           <div class="checkout-header">
             <i data-lucide="shield-check" class="checkout-header-icon"></i>
             <div>
-              <h2>Zero-G Secure Checkout</h2>
+              <h2>Indoor Secure Checkout</h2>
               <p>Complete your delivery address and preferred payment method.</p>
             </div>
           </div>
@@ -615,7 +621,7 @@
                     </div>
                     <div>
                       <strong>Scan & Pay via Any UPI App</strong>
-                      <p>Instant Zero-G Payment Verification Active</p>
+                      <p>Instant Indoor Payment Verification Active</p>
                     </div>
                   </div>
                 </div>
@@ -696,7 +702,7 @@
           <i data-lucide="check-circle-2"></i>
         </div>
         <h2>Order Confirmed!</h2>
-        <p>Your zero-gravity botanical parcel is calibrated and undergoing magnetic transit preparation.</p>
+        <p>Your Indoor botanical parcel is calibrated and undergoing magnetic transit preparation.</p>
         <div class="order-number-box">Order Reference: <strong id="succ-order-ref">#PK-MAGLEV-9842</strong></div>
         <div id="succ-order-details" class="succ-details-box">
           <!-- Injected via JS -->
@@ -749,9 +755,6 @@
             <button class="btn btn-primary btn-sm btn-block btn-glow" onclick="selectGateRole('gardener', 'login')">
               <i data-lucide="sprout"></i> Gardener Login
             </button>
-            <button class="btn btn-outline-sm btn-block" style="border: 1px solid var(--primary-emerald); color: #34d399; background: rgba(52,211,153,0.1);" onclick="selectGateRole('gardener', 'register')">
-              <i data-lucide="user-plus"></i> Gardener Registration
-            </button>
           </div>
         </div>
       </div>
@@ -763,6 +766,21 @@
     <div class="modal-card glass-card auth-card">
       <button id="login-close" class="close-btn modal-close">&times;</button>
       
+      <!-- Currently Signed-In User Session Info with Dedicated Logout Button -->
+      <div id="auth-active-user-card" class="auth-active-user-card hidden" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 12px; padding: 16px; margin-bottom: 16px; text-align: center;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+          <div style="text-align: left;">
+            <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #34d399; font-weight: 700;">Currently Signed In</div>
+            <div style="font-weight: 700; color: #fff; font-size: 1.05rem;" id="modal-active-user-name">User</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);" id="modal-active-user-email">user@plantiko.com</div>
+          </div>
+          <button type="button" class="btn nav-logout-btn" onclick="loginModal.classList.add('hidden'); logoutUser();" title="Logout of Account">
+            <i data-lucide="log-out" style="width: 15px; height: 15px;"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+
       <div class="auth-tabs">
         <button type="button" class="auth-tab {% if active_tab != 'register' %}active{% endif %}" id="auth-tab-login" onclick="openAuthTab('login'); return false;">Sign In</button>
         <button type="button" class="auth-tab {% if active_tab == 'register' %}active{% endif %}" id="auth-tab-register" onclick="openAuthTab('register'); return false;">Register</button>
@@ -822,8 +840,8 @@
       <!-- Register Panel -->
       <div id="auth-panel-register" class="auth-panel {% if active_tab != 'register' %}hidden{% endif %}">
         <div class="auth-header">
-          <h3>Create Account</h3>
-          <p>Join the PlanTiko Zero-G Botanical Marketplace.</p>
+          <h3>Create Customer Account</h3>
+          <p>Register as a new Customer / Buyer to browse, save and order botanicals.</p>
         </div>
 
         <form id="register-form" action="{% url 'register' %}" method="POST" onsubmit="event.preventDefault(); handleRegisterSubmit();">
@@ -849,13 +867,14 @@
           </div>
 
           <div class="form-group">
-            <label for="reg-role">User Role</label>
-            <select id="reg-role" name="role" class="glass-select full-w">
-              <option value="customer">Customer / Buyer</option>
-              <option value="gardener">Gardener / Plant Seller</option>
-            </select>
-            <div id="err-reg-role" class="field-error-msg">{% if reg_field_errors.role %}{{ reg_field_errors.role.0 }}{% endif %}</div>
+            <label for="reg-dob">Date of Birth <span style="font-size: 0.78rem; color: #34d399; font-weight: normal; margin-left: 4px;">(Login restricted to ages 25–40)</span></label>
+            <input type="date" id="reg-dob" name="date_of_birth" required />
+            <div id="err-reg-date_of_birth" class="field-error-msg">{% if reg_field_errors.date_of_birth %}{{ reg_field_errors.date_of_birth.0 }}{% endif %}</div>
+            <div id="err-reg-dob" class="field-error-msg"></div>
           </div>
+
+          <!-- Role is exclusively Customer/Buyer -->
+          <input type="hidden" id="reg-role" name="role" value="customer" />
 
           <div class="form-group">
             <label for="reg-password">Password</label>
@@ -869,7 +888,7 @@
             <div id="err-reg-confirm-password" class="field-error-msg">{% if reg_field_errors.confirm_password %}{{ reg_field_errors.confirm_password.0 }}{% endif %}</div>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-block btn-glow">Create Account</button>
+          <button type="submit" class="btn btn-primary btn-block btn-glow">Create Customer Account</button>
           
           <div class="auth-switch-prompt" style="margin-top: 16px; text-align: center; font-size: 0.88rem; color: var(--text-muted);">
             Already have an account? 
@@ -918,10 +937,11 @@
 
       <!-- Gardener Nav Tabs -->
       <div class="admin-nav-tabs">
-        <button class="gardener-tab active" data-tab="orders"><i data-lucide="package"></i> Customer Orders <span id="gardener-active-count" class="badge-sm" style="background: rgba(245,158,11,0.25); color: #fbbf24; margin-left: 4px; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; border: 1px solid rgba(245,158,11,0.4);">0</span></button>
-        <button class="gardener-tab" data-tab="delivered-orders"><i data-lucide="check-circle-2"></i> Delivered Page <span id="gardener-delivered-count" class="badge-sm" style="background: rgba(16,185,129,0.25); color: #34d399; margin-left: 4px; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; border: 1px solid rgba(16,185,129,0.4);">0</span></button>
-        <button class="gardener-tab" data-tab="add-plant"><i data-lucide="plus-circle"></i> Add Plant & Fix Rate</button>
-        <button class="gardener-tab" data-tab="inventory"><i data-lucide="box"></i> My Garden Catalog</button>
+        <button type="button" class="gardener-tab active" data-tab="orders" id="gardener-tab-orders" onclick="switchGardenerTab('orders')"><i data-lucide="package"></i> Customer Orders <span id="gardener-active-count" class="badge-sm" style="background: rgba(245,158,11,0.25); color: #fbbf24; margin-left: 4px; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; border: 1px solid rgba(245,158,11,0.4);">0</span></button>
+        <button type="button" class="gardener-tab" data-tab="delivered-orders" id="gardener-tab-delivered" onclick="switchGardenerTab('delivered-orders')"><i data-lucide="check-circle-2"></i> Delivered Page <span id="gardener-delivered-count" class="badge-sm" style="background: rgba(16,185,129,0.25); color: #34d399; margin-left: 4px; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; border: 1px solid rgba(16,185,129,0.4);">0</span></button>
+        <button type="button" class="gardener-tab" data-tab="inventory" id="gardener-tab-inventory" onclick="switchGardenerTab('inventory')"><i data-lucide="sprout"></i> Active Plants <span id="gardener-active-plants-tab-count" class="badge-sm" style="background: rgba(16,185,129,0.25); color: #34d399; margin-left: 4px; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; border: 1px solid rgba(16,185,129,0.4);">0</span></button>
+        <button type="button" class="gardener-tab" data-tab="deactivated" id="gardener-tab-deactivated" onclick="switchGardenerTab('deactivated')"><i data-lucide="pause-circle"></i> Deactivated Page <span id="gardener-deactivated-plants-tab-count" class="badge-sm" style="background: rgba(245,158,11,0.25); color: #fbbf24; margin-left: 4px; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; border: 1px solid rgba(245,158,11,0.4);">0</span></button>
+        <button type="button" class="gardener-tab" data-tab="add-plant" id="gardener-tab-add-plant" onclick="switchGardenerTab('add-plant')"><i data-lucide="plus-circle"></i> Add Plant & Fix Rate</button>
       </div>
 
       <div class="admin-content-box">
@@ -959,7 +979,7 @@
 
         <!-- 2. Add Plant & Fix Rate Panel -->
         <div id="gardener-panel-add-plant" class="gardener-panel hidden">
-          <form id="gardener-add-plant-form" onsubmit="event.preventDefault(); handleGardenerAddPlant();">
+          <form id="gardener-add-plant-form" onsubmit="event.preventDefault(); handleGardenerAddPlant(this);">
             <div class="form-grid">
               <div class="form-group span-2">
                 <label>Plant Name *</label>
@@ -1001,6 +1021,7 @@
                   <option value="assets/orchid.png">Ethereal Orchid</option>
                   <option value="assets/bonsai.png">Juniper Bonsai</option>
                   <option value="assets/smart_pot.png">Smart Ceramic Base</option>
+                  <option value="assets/peacelilly.png">Peace Lilly</option>
                 </select>
               </div>
               <div class="form-group span-2">
@@ -1016,19 +1037,65 @@
 
         <!-- 3. My Garden Inventory Panel -->
         <div id="gardener-panel-inventory" class="gardener-panel hidden">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="sprout" style="color: #34d399; width: 20px; height: 20px;"></i>
+              <h3 style="font-size: 1.05rem; color: #fff; margin: 0;">My Garden Botanical Inventory</h3>
+            </div>
+            <div class="plant-filter-group">
+              <button type="button" class="plant-filter-btn active" id="g-filter-all" onclick="setGardenerPlantFilter('all')">All Plants (<span id="g-count-all">0</span>)</button>
+              <button type="button" class="plant-filter-btn" id="g-filter-active" onclick="setGardenerPlantFilter('active')">Active (<span id="g-count-active">0</span>)</button>
+              <button type="button" class="plant-filter-btn" id="g-filter-deactivated" onclick="setGardenerPlantFilter('deactivated')">Deactivated (<span id="g-count-deactivated">0</span>)</button>
+            </div>
+          </div>
           <div class="table-responsive">
             <table class="admin-table">
               <thead>
                 <tr>
-                  <th>Plant</th>
+                  <th>Plant Item</th>
                   <th>Garden</th>
                   <th>Fixed Rate ($)</th>
                   <th>Stock Quantity</th>
-                  <th>Badge</th>
+                  <th>Status</th>
                   <th>Action</th>
                 </tr>
               </thead>
               <tbody id="gardener-inventory-table-body">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3B. Gardener Deactivated Page Panel -->
+        <div id="gardener-panel-deactivated" class="gardener-panel hidden">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="pause-circle" style="color: #fbbf24; width: 20px; height: 20px;"></i>
+              <h3 style="font-size: 1.05rem; color: #fff; margin: 0;">Deactivated Plants Page</h3>
+            </div>
+            <span style="font-size: 0.82rem; color: #fbbf24; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+              <span style="width: 8px; height: 8px; background: #fbbf24; border-radius: 50%; display: inline-block;"></span> Removed from Customer Shop &middot; All Past Histories Preserved
+            </span>
+          </div>
+
+          <div style="background: rgba(245, 158, 11, 0.08); border-left: 4px solid #f59e0b; padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; font-size: 0.84rem; color: #fde68a;">
+            <strong>Deactivated Plants Archive:</strong> These plants are completely hidden from the customer store. All past customer orders and revenue data are safely preserved below. Click <strong>History</strong> to view orders, or <strong>Reactivate</strong> to restore to active catalog.
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Plant Item</th>
+                  <th>Garden</th>
+                  <th>Fixed Rate ($)</th>
+                  <th>Stock Quantity</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="gardener-deactivated-table-body">
                 <!-- Injected via JS -->
               </tbody>
             </table>
@@ -1048,15 +1115,12 @@
         <div class="demo-animation-box">
           <div class="pulse-ring"></div>
           <i data-lucide="sparkles" class="demo-icon"></i>
-          <h3>Zero-Gravity Levitation Engine Simulation</h3>
+          <h3> Levitation Engine Simulation</h3>
           <p>440Hz Bio-magnetic stabilization in active pulse mode.</p>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- Toast Container -->
-  <div id="toast-container" class="toast-container"></div>
 
   <!-- Footer -->
   <footer class="footer">
@@ -1069,7 +1133,7 @@
           </a>
           <p class="footer-desc">Pioneering the future of living decor with magnetic Plantiko plants, smart eco-bases, and automated botanical care systems.</p>
           <div class="newsletter-form">
-            <input type="email" placeholder="Enter email for Zero-G drops..." id="newsletter-input" />
+            <input type="email" placeholder="Enter email for Indoor drops..." id="newsletter-input" />
             <button id="newsletter-btn" class="btn btn-primary">Join</button>
           </div>
         </div>
@@ -1090,7 +1154,7 @@
             <li><a href="#tech">MagLev Bio-Rings</a></li>
             <li><a href="#tech">Wireless Induction</a></li>
             <li><a href="#care-guide">Plant Finder Assistant</a></li>
-            <li><a href="#tech">Zero-G Shipping</a></li>
+            <li><a href="#tech">Indoor Shipping</a></li>
           </ul>
         </div>
 
@@ -1116,7 +1180,7 @@
   </div><!-- End #customer-view -->
 
   <!-- Dedicated Gardener Standalone Page View -->
-  <div id="admin-standalone-view" class="admin-standalone-container hidden">
+  <div id="admin-standalone-view" class="admin-standalone-container {% if active_tab != 'admin' %}hidden{% endif %}">
     <div class="container">
       <div class="admin-header-standalone glass-card">
         <div class="admin-brand">
@@ -1128,8 +1192,9 @@
         </div>
         <div class="admin-status-pill">
           <span class="gardener-badge" style="background: linear-gradient(135deg, #059669, #10b981); color: #fff;">Master Gardener Active</span>
-          <button type="button" class="btn btn-secondary btn-xs" onclick="logoutUser()">
-            <i data-lucide="log-out" style="width: 14px; height: 14px; margin-right: 4px;"></i> Exit Portal
+          <button type="button" id="admin-logout-btn" class="btn nav-logout-btn" onclick="logoutUser()" title="Logout of Gardener Portal" style="padding: 7px 15px !important; font-size: 0.85rem !important;">
+            <i data-lucide="log-out" style="width: 15px; height: 15px;"></i>
+            <span>Logout</span>
           </button>
         </div>
       </div>
@@ -1156,25 +1221,28 @@
 
       <!-- Gardener Nav Tabs -->
       <div class="admin-nav-tabs">
-        <button class="admin-tab active" data-tab="orders">
+        <button type="button" class="admin-tab {% if initial_admin_tab and initial_admin_tab != 'orders' %}{% else %}active{% endif %}" data-tab="orders" id="adm-tab-orders" onclick="switchAdminTab('orders')">
           <i data-lucide="package"></i> Customer Orders <span id="adm-active-orders-count" class="badge-sm" style="background: rgba(245,158,11,0.25); color: #fbbf24; margin-left: 4px; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; border: 1px solid rgba(245,158,11,0.4);">0</span>
         </button>
-        <button class="admin-tab" data-tab="delivered-orders">
+        <button type="button" class="admin-tab {% if initial_admin_tab == 'delivered-orders' %}active{% endif %}" data-tab="delivered-orders" id="adm-tab-delivered" onclick="switchAdminTab('delivered-orders')">
           <i data-lucide="check-circle-2"></i> Delivered Page <span id="adm-delivered-orders-count" class="badge-sm" style="background: rgba(16,185,129,0.25); color: #34d399; margin-left: 4px; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; border: 1px solid rgba(16,185,129,0.4);">0</span>
         </button>
-        <button class="admin-tab" data-tab="products">
-          <i data-lucide="box"></i> Plant Catalog & Inventory
+        <button type="button" class="admin-tab" data-tab="products" id="adm-tab-products" onclick="switchAdminTab('products')">
+          <i data-lucide="sprout"></i> Active Plants <span id="adm-active-plants-tab-count" class="badge-sm" style="background: rgba(16,185,129,0.25); color: #34d399; margin-left: 4px; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; border: 1px solid rgba(16,185,129,0.4);">0</span>
         </button>
-        <button class="admin-tab" data-tab="add-plant">
+        <button type="button" class="admin-tab {% if initial_admin_tab == 'deactivated' %}active{% endif %}" data-tab="deactivated" id="adm-tab-deactivated" onclick="switchAdminTab('deactivated')">
+          <i data-lucide="pause-circle"></i> Deactivated Page <span id="adm-deactivated-plants-tab-count" class="badge-sm" style="background: rgba(245,158,11,0.25); color: #fbbf24; margin-left: 4px; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; border: 1px solid rgba(245,158,11,0.4);">0</span>
+        </button>
+        <button type="button" class="admin-tab" data-tab="add-plant" id="adm-tab-add-plant" onclick="switchAdminTab('add-plant')">
           <i data-lucide="plus-circle"></i> Add Plant & Fix Rate
         </button>
-        <button class="admin-tab" data-tab="revenue">
+        <button type="button" class="admin-tab" data-tab="revenue" id="adm-tab-revenue" onclick="switchAdminTab('revenue')">
           <i data-lucide="trending-up"></i> Revenue & Sales
         </button>
-        <button class="admin-tab" data-tab="users">
+        <button type="button" class="admin-tab" data-tab="users" id="adm-tab-users" onclick="switchAdminTab('users')">
           <i data-lucide="users"></i> User Accounts
         </button>
-        <button class="admin-tab" data-tab="settings">
+        <button type="button" class="admin-tab" data-tab="settings" id="adm-tab-settings" onclick="switchAdminTab('settings')">
           <i data-lucide="settings"></i> Garden Profile
         </button>
       </div>
@@ -1183,7 +1251,7 @@
       <div class="admin-content-box glass-card" style="padding: 24px;">
 
         <!-- 1. Customer Active Orders Panel -->
-        <div id="admin-panel-orders" class="admin-panel active">
+        <div id="admin-panel-orders" class="admin-panel {% if initial_admin_tab and initial_admin_tab != 'orders' %}hidden{% else %}active{% endif %}">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; flex-wrap: wrap; gap: 8px;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <i data-lucide="clock" style="color: #fbbf24; width: 18px; height: 18px;"></i>
@@ -1199,7 +1267,7 @@
         </div>
 
         <!-- 2. Delivered Orders Panel -->
-        <div id="admin-panel-delivered-orders" class="admin-panel hidden">
+        <div id="admin-panel-delivered-orders" class="admin-panel {% if initial_admin_tab == 'delivered-orders' %}active{% else %}hidden{% endif %}">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; flex-wrap: wrap; gap: 8px;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <i data-lucide="check-circle-2" style="color: #34d399; width: 18px; height: 18px;"></i>
@@ -1216,11 +1284,20 @@
 
         <!-- 3. Products Catalog Panel -->
         <div id="admin-panel-products" class="admin-panel hidden">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-            <h3 style="font-size: 1.05rem; color: #fff; margin: 0;">Plantiko Bio-Garden Catalog & Stock Inventory</h3>
-            <button class="btn btn-primary btn-xs btn-glow" onclick="switchAdminTab('add-plant')">
-              <i data-lucide="plus"></i> Add New Plant
-            </button>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <h3 style="font-size: 1.05rem; color: #fff; margin: 0;">Plantiko Bio-Garden Catalog & Stock Inventory</h3>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <div class="plant-filter-group">
+                <button type="button" class="plant-filter-btn active" id="adm-filter-all" onclick="setAdminPlantFilter('all')">All Plants (<span id="adm-count-all">0</span>)</button>
+                <button type="button" class="plant-filter-btn" id="adm-filter-active" onclick="setAdminPlantFilter('active')">Active (<span id="adm-count-active">0</span>)</button>
+                <button type="button" class="plant-filter-btn" id="adm-filter-deactivated" onclick="setAdminPlantFilter('deactivated')">Deactivated (<span id="adm-count-deactivated">0</span>)</button>
+              </div>
+              <button class="btn btn-primary btn-xs btn-glow" onclick="switchAdminTab('add-plant')">
+                <i data-lucide="plus"></i> Add New Plant
+              </button>
+            </div>
           </div>
           <div class="table-responsive">
             <table class="admin-table">
@@ -1230,7 +1307,7 @@
                   <th>Category</th>
                   <th>Fixed Rate ($)</th>
                   <th>Stock Quantity</th>
-                  <th>Badge Tag</th>
+                  <th>Status</th>
                   <th>Action</th>
                 </tr>
               </thead>
@@ -1241,10 +1318,45 @@
           </div>
         </div>
 
+        <!-- 3B. Admin Deactivated Page Panel -->
+        <div id="admin-panel-deactivated" class="admin-panel {% if initial_admin_tab == 'deactivated' %}active{% else %}hidden{% endif %}">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="pause-circle" style="color: #fbbf24; width: 20px; height: 20px;"></i>
+              <h3 style="font-size: 1.05rem; color: #fff; margin: 0;">Deactivated Plants Page</h3>
+            </div>
+            <span style="font-size: 0.82rem; color: #fbbf24; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+              <span style="width: 8px; height: 8px; background: #fbbf24; border-radius: 50%; display: inline-block;"></span> Removed from Customer View &middot; All Past Histories Preserved
+            </span>
+          </div>
+
+          <div style="background: rgba(245, 158, 11, 0.08); border-left: 4px solid #f59e0b; padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; font-size: 0.84rem; color: #fde68a;">
+            <strong>Deactivated Plants Archive:</strong> These plants are completely removed from the customer shop page. You can click <strong>History</strong> to inspect complete order histories and data, or click <strong>Reactivate</strong> to return them to the active customer shop.
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Plant Item</th>
+                  <th>Category</th>
+                  <th>Fixed Rate ($)</th>
+                  <th>Stock Quantity</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-deactivated-table-body">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <!-- 4. Add Plant & Fix Rate Panel -->
         <div id="admin-panel-add-plant" class="admin-panel hidden">
           <h3 style="font-size: 1.05rem; color: #fff; margin-bottom: 16px;">Add New Plant & Fix Unit Rate</h3>
-          <form id="standalone-gardener-add-plant-form" onsubmit="event.preventDefault(); handleGardenerAddPlant();">
+          <form id="standalone-gardener-add-plant-form" onsubmit="event.preventDefault(); handleGardenerAddPlant(this);">
             <div class="form-grid">
               <div class="form-group span-2">
                 <label>Plant Name *</label>
@@ -1280,6 +1392,7 @@
                   <option value="assets/orchid.png">Ethereal Orchid</option>
                   <option value="assets/bonsai.png">Juniper Bonsai</option>
                   <option value="assets/smart_pot.png">Smart Ceramic Base</option>
+                  <option value="assets/peacelilly.png">Peace Lilly</option>
                 </select>
               </div>
               <div class="form-group span-2">
@@ -1416,9 +1529,81 @@
 
       </div>
     </div>
+  </div><!-- End #admin-standalone-view -->
+
+  <!-- =========================================================================
+       GLOBAL OVERLAY MODALS (Accessible in Customer, Admin & Gardener Views)
+       ========================================================================= -->
+
+  <!-- Deactivate Plant Confirmation Modal -->
+  <div id="deactivate-confirm-modal" class="modal-overlay hidden" style="z-index: 9999;">
+    <div class="modal-card glass-card deactivate-confirm-card">
+      <button type="button" class="close-btn modal-close" onclick="closeDeactivateModal()">&times;</button>
+      <div class="deactivate-modal-header">
+        <div class="deactivate-icon-circle">
+          <i data-lucide="alert-triangle" style="width: 26px; height: 26px; color: #f59e0b;"></i>
+        </div>
+        <div>
+          <h3 style="color: #fff; font-size: 1.15rem; margin: 0;">Confirm Plant Deactivation</h3>
+          <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 4px;">Move this plant to the Deactivated Page and hide from customer store.</p>
+        </div>
+      </div>
+
+      <div class="deactivate-modal-body">
+        <div id="deactivate-plant-preview" class="plant-preview-box">
+          <!-- Injected via JS -->
+        </div>
+
+        <div class="deactivate-warning-box">
+          <div style="display: flex; gap: 10px; align-items: flex-start;">
+            <i data-lucide="shield-alert" style="width: 20px; height: 20px; color: #f59e0b; flex-shrink: 0; margin-top: 2px;"></i>
+            <div style="font-size: 0.82rem; line-height: 1.5; color: #e2e8f0;">
+              <div><strong>Removed from Customer View:</strong> This plant will immediately be removed from the customer shop page, category listings, and search results. Customers will not be able to purchase it.</div>
+              <div style="margin-top: 8px;"><strong>Moved to Deactivated Page:</strong> The plant will be moved to the <strong>Deactivated Page</strong>. All previous orders, sales revenue, transaction records, and plant details remain permanently preserved for your review in the history archive.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; border-top: 1px solid var(--glass-border); padding-top: 16px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeDeactivateModal()">
+          Cancel
+        </button>
+        <button type="button" id="confirm-deactivate-btn" class="btn btn-sm btn-glow" style="background: linear-gradient(135deg, #dc2626, #b91c1c); color: #fff; border: 1px solid rgba(239, 68, 68, 0.5); font-weight: 700;" onclick="executePlantDeactivation()">
+          <i data-lucide="power"></i> Deactivate & Move to Deactivated Page
+        </button>
+      </div>
+    </div>
   </div>
 
-  <script src="{% static 'plantiko_app/js/app.js' %}"></script>
+  <!-- Plant History & Previous Data Modal -->
+  <div id="plant-history-modal" class="modal-overlay hidden" style="z-index: 9999;">
+    <div class="modal-card glass-card plant-history-card">
+      <button type="button" class="close-btn modal-close" onclick="closePlantHistoryModal()">&times;</button>
+      
+      <div id="plant-history-header" class="plant-history-header">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Quick Metrics Grid for this plant -->
+      <div id="plant-history-metrics" class="admin-metrics-grid" style="margin-bottom: 20px;">
+        <!-- Injected via JS -->
+      </div>
+
+      <div id="plant-history-content" class="plant-history-content">
+        <!-- Injected via JS: specifications + order history table -->
+      </div>
+
+      <div id="plant-history-footer" class="modal-footer" style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; border-top: 1px solid var(--glass-border); padding-top: 16px;">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" style="z-index: 10000;"></div>
+
+  <script src="{% static 'plantiko_app/js/app.js' %}?v={% now 'U' %}"></script>
 </body>
 </html>
 

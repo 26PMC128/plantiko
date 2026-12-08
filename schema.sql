@@ -43,6 +43,7 @@ CREATE TABLE IF NOT EXISTS `products` (
   `levitation_stability` VARCHAR(100) DEFAULT '',
   `stock` INT NOT NULL DEFAULT 10,
   `description` TEXT,
+  `is_active` TINYINT(1) NOT NULL DEFAULT 1,
   PRIMARY KEY (`id`),
   KEY `idx_product_category` (`category`),
   KEY `idx_product_garden` (`garden_id`)
@@ -56,6 +57,8 @@ CREATE TABLE IF NOT EXISTS `user_profile` (
   `password` VARCHAR(255) NOT NULL,
   `name` VARCHAR(255) NOT NULL,
   `email` VARCHAR(254) DEFAULT '',
+  `phone` VARCHAR(50) DEFAULT '',
+  `date_of_birth` DATE DEFAULT NULL,
   `role` VARCHAR(50) NOT NULL DEFAULT 'customer',
   `garden_id` VARCHAR(100) DEFAULT '',
   `garden_name` VARCHAR(255) DEFAULT '',
@@ -158,9 +161,11 @@ ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
 
 -- Default Levitating Plants Catalog
 INSERT INTO `products` (`id`, `name`, `garden_id`, `garden_name`, `gardener_name`, `category`, `price`, `rating`, `reviews_count`, `image`, `badge`, `light`, `water`, `pet`, `dimensions`, `levitation_stability`, `description`) VALUES
-('pk-monstera-01', 'Floating Monstera Deliciosa', 'g-plantiko-01', 'Plantiko Bio-Garden', 'Master Kenji', 'indoor', 189.00, 4.98, 142, 'static/plantiko_app/assets/monstera.png', 'Zero-G MagLev', 'bright', 'auto', 'any', '35cm x 35cm x 45cm', '99.9% Quantum Lock', 'The iconic Swiss Cheese plant engineered with neodymium magnetic core. Features 360-degree floating rotation and automated micro-misting.'),
-('pk-succulent-02', 'Levitating Echeveria Prism', 'g-plantiko-01', 'Plantiko Bio-Garden', 'Master Kenji', 'succulents', 89.00, 4.92, 88, 'static/plantiko_app/assets/succulent.png', 'Pet Safe', 'direct', 'monthly', 'safe', '18cm x 18cm x 22cm', '99.8% Lock', 'Rare pastel violet Echeveria suspended inside a geometric glass terrarium with glowing mint status ring. Ultra low maintenance.'),
-('pk-orchid-03', 'Ethereal Moonlit Orchid', 'g-plantiko-01', 'Plantiko Bio-Garden', 'Master Kenji', 'flowering', 149.00, 4.95, 110, 'static/plantiko_app/assets/orchid.png', 'Zero-G MagLev', 'bright', 'weekly', 'safe', '25cm x 25cm x 40cm', '100% Lock', 'Luminescent white orchid species suspended over a brushed obsidian base with ambient glowing pollen aura misting.'),
-('pk-bonsai-04', 'Plantiko Juniper Bonsai', 'g-plantiko-01', 'Plantiko Bio-Garden', 'Master Kenji', 'outdoor', 229.00, 4.99, 204, 'static/plantiko_app/assets/bonsai.png', 'Masterpiece', 'bright', 'weekly', 'safe', '40cm x 40cm x 38cm', '99.9% Lock', '50-year sculpted Japanese Juniper floating smoothly above a Zen magnetic pedestal. Enhances mental clarity and room acoustics.'),
-('pk-smartpot-05', 'MagLev Smart Ceramic Base', 'g-plantiko-01', 'Plantiko Bio-Garden', 'Master Kenji', 'pots', 119.00, 4.88, 76, 'static/plantiko_app/assets/smart_pot.png', 'Smart Hydration', 'low', 'auto', 'safe', '22cm x 22cm x 12cm', '100% Lock', 'Universal magnetic floating base with digital moisture display screen, wireless induction charging, and customizable RGB glow strip.')
+('pk-monstera-01', 'Floating Monstera Deliciosa', 'g-plantiko-01', 'Plantiko Bio-Garden', 'Master Kenji', 'indoor', 189.00, 4.98, 142, 'https://m.media-amazon.com/images/I/61RSHZPZ30L._AC_UF1000,1000_QL80_.jpg', 'Zero-G MagLev', 'bright', 'auto', 'any', '35cm x 35cm x 45cm', '99.9% Quantum Lock', 'The iconic Swiss Cheese plant engineered with neodymium magnetic core. Features 360-degree floating rotation and automated micro-misting.'),
+('pk-succulent-02', 'Levitating Echeveria Prism', 'g-plantiko-01', 'Plantiko Bio-Garden', 'Master Kenji', 'succulents', 89.00, 4.92, 88, 'https://i.etsystatic.com/30799278/r/il/69ff4e/5871733852/il_570xN.5871733852_ctko.jpg', 'Pet Safe', 'direct', 'monthly', 'safe', '18cm x 18cm x 22cm', '99.8% Lock', 'Rare pastel violet Echeveria suspended inside a geometric glass terrarium with glowing mint status ring. Ultra low maintenance.'),
+('pk-orchid-03', 'Ethereal Moonlit Orchid', 'g-plantiko-01', 'Plantiko Bio-Garden', 'Master Kenji', 'flowering', 149.00, 4.95, 110, 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqrBy6FpHjVdDHNe8jieNvip6lpJ3Pex52kiJ6IqgNIH7-fImJ-WmbYNk&s=10', 'Zero-G MagLev', 'bright', 'weekly', 'safe', '25cm x 25cm x 40cm', '100% Lock', 'Luminescent white orchid species suspended over a brushed obsidian base with ambient glowing pollen aura misting.'),
+('pk-bonsai-04', 'Plantiko Juniper Bonsai', 'g-plantiko-01', 'Plantiko Bio-Garden', 'Master Kenji', 'outdoor', 229.00, 4.99, 204, 'https://i.etsystatic.com/36859502/r/il/bd4ec9/4351712661/il_fullxfull.4351712661_h1tq.jpg', 'Masterpiece', 'bright', 'weekly', 'safe', '40cm x 40cm x 38cm', '99.9% Lock', '50-year sculpted Japanese Juniper floating smoothly above a Zen magnetic pedestal. Enhances mental clarity and room acoustics.'),
+('pk-smartpot-05', 'Money Plant', 'g-plantiko-01', 'Plantiko Bio-Garden', 'Master Kenji', 'indoor', 119.00, 4.88, 76, 'https://i.pinimg.com/736x/4a/0b/9c/4a0b9c53067b00ff072e6d4abc0a27d3.jpg', 'Smart Hydration', 'low', 'auto', 'safe', '22cm x 22cm x 12cm', '100% Lock', 'Universal magnetic floating base with digital moisture display screen, wireless induction charging, and customizable RGB glow strip.'),
+('pk-gardener-bonsai-99', 'Chinise Bot Plant', 'g-plantiko-01', 'Plantiko Bio-Garden', 'Master Kenji', 'indoor', 299.00, 5.00, 0, 'https://plantorbit.com/cdn/shop/files/Chinese_Bot_Plant.webp?v=1786351365', 'Gardener Selection', 'bright', 'auto', 'any', '30cm x 30cm', '99.9% Lock', 'Hand-sculpted zero-gravity Chinese Bot Plant (Chinise Bot Plant) with bio-magnetic levitation pedestal.'),
+('pk-rubber-07', 'Rubber Plant', 'g-plantiko-01', 'Plantiko Bio-Garden', 'Master Kenji', 'indoor', 279.50, 5.00, 0, 'https://cdn.commmerce.com/uploads/pasumai-thottakalai-1/productImages/full/17113815426908rubber-plant-tall-inntinn-in-1-26730300965021.jpg', 'MagLev Deluxe', 'bright', 'auto', 'any', '30cm x 30cm', '99.9% Lock', 'Premium zero-gravity Rubber Plant floating smoothly above a Zen pedestal.')
 ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);

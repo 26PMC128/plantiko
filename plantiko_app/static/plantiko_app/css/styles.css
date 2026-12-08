@@ -832,6 +832,32 @@ body {
   border: 1px solid var(--primary-cyan);
 }
 
+.tag-badge.out-of-stock {
+  background: rgba(239, 68, 68, 0.25);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.6);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+}
+
+.product-card.is-out-of-stock .product-img-box img {
+  filter: grayscale(40%) opacity(0.85);
+}
+
+.add-cart-btn.out-of-stock,
+.add-cart-btn.disabled,
+.add-cart-btn[disabled],
+.btn.out-of-stock,
+.btn.disabled.out-of-stock,
+.btn[disabled].out-of-stock {
+  background: rgba(239, 68, 68, 0.12) !important;
+  color: #f87171 !important;
+  border: 1px solid rgba(239, 68, 68, 0.35) !important;
+  cursor: not-allowed !important;
+  opacity: 0.8 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
 .wishlist-toggle {
   position: absolute;
   top: 16px;
@@ -1735,6 +1761,45 @@ body {
   font-size: 0.9rem !important;
 }
 
+/* Dedicated Logout Button */
+.nav-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(239, 68, 68, 0.14) !important;
+  color: #fca5a5 !important;
+  border: 1px solid rgba(239, 68, 68, 0.38) !important;
+  padding: 8px 18px !important;
+  font-size: 0.9rem !important;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  backdrop-filter: blur(12px);
+}
+
+.nav-logout-btn:hover {
+  background: rgba(239, 68, 68, 0.3) !important;
+  border-color: #ef4444 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 18px rgba(239, 68, 68, 0.4);
+}
+
+.nav-logout-btn:active {
+  transform: translateY(0);
+}
+
+.logout-nav-item {
+  color: #fca5a5 !important;
+  transition: all var(--transition-fast);
+}
+
+.logout-nav-item:hover {
+  color: #ef4444 !important;
+  transform: translateY(-1px);
+}
+
 /* --- Checkout Layout & Payment Selector --- */
 .checkout-card-lg {
   max-width: 960px !important;
@@ -1816,6 +1881,10 @@ body {
   font-size: 0.95rem;
   outline: none;
   transition: all var(--transition-fast);
+}
+
+input[type="date"] {
+  color-scheme: dark;
 }
 
 .form-group input:focus, .glass-select:focus, .glass-textarea:focus {
@@ -2755,6 +2824,197 @@ body {
   font-size: 0.85rem;
   margin-bottom: 14px;
   text-align: left;
+}
+
+/* ==========================================================================
+   Plant Deactivation & History Modal Styles
+   ========================================================================== */
+
+.btn-warning-xs {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all var(--transition-fast);
+}
+
+.btn-warning-xs:hover {
+  background: #f59e0b;
+  color: #04120c;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+}
+
+.btn-info-xs {
+  background: rgba(59, 130, 246, 0.18);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all var(--transition-fast);
+}
+
+.btn-info-xs:hover {
+  background: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.status-badge-active {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-badge-deactivated {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.plant-deactivated-row {
+  opacity: 0.82;
+  background: rgba(245, 158, 11, 0.03) !important;
+}
+
+.plant-filter-group {
+  display: inline-flex;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+}
+
+.plant-filter-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.plant-filter-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.plant-filter-btn.active {
+  background: var(--primary-emerald);
+  color: #04120c;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.3);
+}
+
+/* Deactivate Confirmation Modal Card */
+.deactivate-confirm-card {
+  max-width: 520px !important;
+  width: 95%;
+  border: 1px solid rgba(245, 158, 11, 0.35) !important;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(245, 158, 11, 0.15) !important;
+}
+
+.deactivate-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.deactivate-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.plant-preview-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.deactivate-warning-box {
+  background: rgba(59, 130, 246, 0.08);
+  border-left: 4px solid #60a5fa;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+
+/* Plant History Modal Card */
+.plant-history-card {
+  max-width: 900px !important;
+  width: 95%;
+  max-height: 88vh;
+  overflow-y: auto;
+  border: 1px solid rgba(59, 130, 246, 0.3) !important;
+  box-shadow: 0 0 45px rgba(0, 0, 0, 0.85), 0 0 25px rgba(59, 130, 246, 0.15) !important;
+}
+
+.plant-history-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--glass-border);
+  flex-wrap: wrap;
+}
+
+.history-stat-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  text-align: center;
+}
+
+.plant-spec-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 20px;
 }
 
 

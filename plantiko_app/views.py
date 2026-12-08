@@ -86,7 +86,7 @@ def seed_initial_data_if_needed():
                     "price": 189.00,
                     "rating": 4.98,
                     "reviews_count": 142,
-                    "image": 'static/plantiko_app/assets/monstera.png',
+                    "image": 'https://m.media-amazon.com/images/I/61RSHZPZ30L._AC_UF1000,1000_QL80_.jpg',
                     "badge": 'Zero-G MagLev',
                     "light": 'bright',
                     "water": 'auto',
@@ -105,7 +105,7 @@ def seed_initial_data_if_needed():
                     "price": 89.00,
                     "rating": 4.92,
                     "reviews_count": 88,
-                    "image": 'static/plantiko_app/assets/succulent.png',
+                    "image": 'https://i.etsystatic.com/30799278/r/il/69ff4e/5871733852/il_570xN.5871733852_ctko.jpg',
                     "badge": 'Pet Safe',
                     "light": 'direct',
                     "water": 'monthly',
@@ -124,7 +124,7 @@ def seed_initial_data_if_needed():
                     "price": 149.00,
                     "rating": 4.95,
                     "reviews_count": 110,
-                    "image": 'static/plantiko_app/assets/orchid.png',
+                    "image": 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqrBy6FpHjVdDHNe8jieNvip6lpJ3Pex52kiJ6IqgNIH7-fImJ-WmbYNk&s=10',
                     "badge": 'Zero-G MagLev',
                     "light": 'bright',
                     "water": 'weekly',
@@ -143,7 +143,7 @@ def seed_initial_data_if_needed():
                     "price": 229.00,
                     "rating": 4.99,
                     "reviews_count": 204,
-                    "image": 'static/plantiko_app/assets/bonsai.png',
+                    "image": 'https://i.etsystatic.com/36859502/r/il/bd4ec9/4351712661/il_fullxfull.4351712661_h1tq.jpg',
                     "badge": 'Masterpiece',
                     "light": 'bright',
                     "water": 'weekly',
@@ -154,15 +154,15 @@ def seed_initial_data_if_needed():
                 },
                 {
                     "id": 'pk-smartpot-05',
-                    "name": 'MagLev Smart Ceramic Base',
+                    "name": 'Money Plant',
                     "garden_id": 'g-plantiko-01',
                     "garden_name": 'Plantiko Bio-Garden',
                     "gardener_name": 'Master Kenji',
-                    "category": 'pots',
+                    "category": 'indoor',
                     "price": 119.00,
                     "rating": 4.88,
                     "reviews_count": 76,
-                    "image": 'static/plantiko_app/assets/smart_pot.png',
+                    "image": 'https://i.pinimg.com/736x/4a/0b/9c/4a0b9c53067b00ff072e6d4abc0a27d3.jpg',
                     "badge": 'Smart Hydration',
                     "light": 'low',
                     "water": 'auto',
@@ -170,6 +170,44 @@ def seed_initial_data_if_needed():
                     "dimensions": '22cm x 22cm x 12cm',
                     "levitation_stability": '100% Lock',
                     "description": 'Universal magnetic floating base with digital moisture display screen, wireless induction charging, and customizable RGB glow strip.'
+                },
+                {
+                    "id": 'pk-gardener-bonsai-99',
+                    "name": 'Chinise Bot Plant',
+                    "garden_id": 'g-plantiko-01',
+                    "garden_name": 'Plantiko Bio-Garden',
+                    "gardener_name": 'Master Kenji',
+                    "category": 'indoor',
+                    "price": 299.00,
+                    "rating": 5.0,
+                    "reviews_count": 0,
+                    "image": 'https://plantorbit.com/cdn/shop/files/Chinese_Bot_Plant.webp?v=1786351365',
+                    "badge": 'Gardener Selection',
+                    "light": 'bright',
+                    "water": 'auto',
+                    "pet": 'any',
+                    "dimensions": '30cm x 30cm',
+                    "levitation_stability": '99.9% Lock',
+                    "description": 'Hand-sculpted zero-gravity Chinese Bot Plant (Chinise Bot Plant) with bio-magnetic levitation pedestal.'
+                },
+                {
+                    "id": 'pk-rubber-07',
+                    "name": 'Rubber Plant',
+                    "garden_id": 'g-plantiko-01',
+                    "garden_name": 'Plantiko Bio-Garden',
+                    "gardener_name": 'Master Kenji',
+                    "category": 'indoor',
+                    "price": 279.50,
+                    "rating": 5.0,
+                    "reviews_count": 0,
+                    "image": 'https://cdn.commmerce.com/uploads/pasumai-thottakalai-1/productImages/full/17113815426908rubber-plant-tall-inntinn-in-1-26730300965021.jpg',
+                    "badge": 'MagLev Deluxe',
+                    "light": 'bright',
+                    "water": 'auto',
+                    "pet": 'any',
+                    "dimensions": '30cm x 30cm',
+                    "levitation_stability": '99.9% Lock',
+                    "description": 'Premium zero-gravity Rubber Plant floating smoothly above a Zen pedestal.'
                 }
             ]
             for p_data in default_products:
@@ -196,7 +234,36 @@ def get_authenticated_user(request):
 
 def index_view(request):
     seed_initial_data_if_needed()
-    return render(request, 'plantiko_app/index.html', {'active_tab': 'login'})
+    tab = request.GET.get('tab', '')
+    user = get_authenticated_user(request)
+    context = {'active_tab': 'login', 'current_user': user}
+    if tab in ['delivered-orders', 'delivered']:
+        context['initial_admin_tab'] = 'delivered-orders'
+    elif tab in ['deactivated', 'deactivated-plants']:
+        context['initial_admin_tab'] = 'deactivated'
+    elif tab:
+        context['initial_admin_tab'] = tab
+    return render(request, 'plantiko_app/index.html', context)
+
+
+def delivered_orders_view(request):
+    seed_initial_data_if_needed()
+    user = get_authenticated_user(request)
+    return render(request, 'plantiko_app/index.html', {
+        'active_tab': 'admin',
+        'initial_admin_tab': 'delivered-orders',
+        'current_user': user
+    })
+
+
+def deactivated_plants_view(request):
+    seed_initial_data_if_needed()
+    user = get_authenticated_user(request)
+    return render(request, 'plantiko_app/index.html', {
+        'active_tab': 'admin',
+        'initial_admin_tab': 'deactivated',
+        'current_user': user
+    })
 
 
 def login_view(request):
@@ -239,6 +306,16 @@ def login_view(request):
                 messages.error(request, 'Account is inactive. Please contact system administrator.')
                 return render(request, 'plantiko_app/index.html', context)
 
+            # Age restriction check: Only users between 25 and 40 can login
+            if user.date_of_birth:
+                age = user.get_age()
+                if age is not None and not (25 <= age <= 40):
+                    err_age_msg = f"Access restricted: Only users aged between 25 and 40 are permitted to log in. (Your age is {age})."
+                    context['login_general_error'] = err_age_msg
+                    context['login_field_errors'] = {'email': [err_age_msg]}
+                    messages.error(request, err_age_msg)
+                    return render(request, 'plantiko_app/index.html', context)
+
             if requested_role and requested_role == 'gardener' and user.role not in ['gardener', 'admin']:
                 context['login_general_error'] = f"Account '{user.email or user.username}' is a Customer account. Please select Customer Login."
                 messages.error(request, f"Account '{user.email or user.username}' is a Customer account. Please select Customer Login.")
@@ -275,6 +352,7 @@ def register_view(request):
             name = cleaned.get('name') or request.POST.get('name', '').strip()
             email = cleaned.get('email') or request.POST.get('email', '').strip()
             phone = cleaned.get('phone') or request.POST.get('phone', '').strip()
+            date_of_birth = cleaned.get('date_of_birth')
             role = cleaned.get('role') or request.POST.get('role', 'customer').strip()
             password = cleaned.get('password') or request.POST.get('password', '').strip()
             username = email
@@ -284,6 +362,7 @@ def register_view(request):
                 name=name,
                 email=email,
                 phone=phone,
+                date_of_birth=date_of_birth,
                 role=role,
                 garden_id='g-plantiko-01' if role == 'gardener' else '',
                 garden_name='Plantiko Bio-Garden' if role == 'gardener' else '',
@@ -357,7 +436,12 @@ def gardens_api(request):
 def products_api(request):
     seed_initial_data_if_needed()
     if request.method == 'GET':
-        products = [p.to_dict() for p in Product.objects.all()]
+        if request.GET.get('active_only', 'false').lower() == 'true' or request.GET.get('status') == 'active':
+            products = [p.to_dict() for p in Product.objects.filter(is_active=True)]
+        elif request.GET.get('status') == 'deactivated':
+            products = [p.to_dict() for p in Product.objects.filter(is_active=False)]
+        else:
+            products = [p.to_dict() for p in Product.objects.all()]
         return JsonResponse(products, safe=False)
     
     elif request.method == 'POST':
@@ -382,7 +466,8 @@ def products_api(request):
                 pet=data.get('pet', 'any'),
                 dimensions=data.get('dimensions', '30cm x 30cm'),
                 levitation_stability=data.get('levitationStability', '99.9% Lock'),
-                description=data.get('description', '')
+                description=data.get('description', ''),
+                is_active=bool(data.get('isActive', data.get('is_active', True)))
             )
             
             if product.garden_id:
@@ -405,16 +490,10 @@ def product_detail_api(request, product_id):
     if request.method == 'DELETE':
         try:
             p = Product.objects.get(id=product_id)
-            if p.garden_id:
-                try:
-                    g = Garden.objects.get(id=p.garden_id)
-                    if g.plants_count > 0:
-                        g.plants_count -= 1
-                        g.save()
-                except Garden.DoesNotExist:
-                    pass
-            p.delete()
-            return JsonResponse({"success": True, "message": f"Product {product_id} deleted"})
+            # Soft deactivate instead of permanent deletion to preserve previous data and histories
+            p.is_active = False
+            p.save()
+            return JsonResponse({"success": True, "message": f"Product {product_id} deactivated", "product": p.to_dict()})
         except Product.DoesNotExist:
             return JsonResponse({"error": "Product not found"}, status=404)
 
@@ -435,6 +514,17 @@ def product_detail_api(request, product_id):
                 p.badge = str(data['badge']).strip()
             if 'description' in data:
                 p.description = str(data['description']).strip()
+            if 'is_active' in data:
+                p.is_active = bool(data['is_active'])
+            if 'isActive' in data:
+                p.is_active = bool(data['isActive'])
+            if 'status' in data:
+                p.is_active = (str(data['status']).lower() == 'active')
+            if 'action' in data:
+                if data['action'] == 'deactivate':
+                    p.is_active = False
+                elif data['action'] == 'activate':
+                    p.is_active = True
 
             p.save()
             return JsonResponse(p.to_dict())
@@ -444,6 +534,104 @@ def product_detail_api(request, product_id):
             return JsonResponse({"error": str(e)}, status=400)
             
     return JsonResponse({"error": "Method not allowed"}, status=405)
+
+
+@csrf_exempt
+def product_deactivate_api(request, product_id):
+    if request.method not in ['POST', 'PATCH', 'PUT']:
+        return JsonResponse({"error": "Method not allowed"}, status=405)
+    try:
+        p = Product.objects.get(id=product_id)
+        p.is_active = False
+        p.save()
+        return JsonResponse({
+            "success": True,
+            "message": f"Plant '{p.name}' deactivated successfully and removed from customer catalog.",
+            "product": p.to_dict()
+        })
+    except Product.DoesNotExist:
+        return JsonResponse({"error": "Product not found"}, status=404)
+
+
+@csrf_exempt
+def product_activate_api(request, product_id):
+    if request.method not in ['POST', 'PATCH', 'PUT']:
+        return JsonResponse({"error": "Method not allowed"}, status=405)
+    try:
+        p = Product.objects.get(id=product_id)
+        p.is_active = True
+        p.save()
+        return JsonResponse({
+            "success": True,
+            "message": f"Plant '{p.name}' reactivated successfully and restored to customer catalog.",
+            "product": p.to_dict()
+        })
+    except Product.DoesNotExist:
+        return JsonResponse({"error": "Product not found"}, status=404)
+
+
+@csrf_exempt
+def product_history_api(request, product_id):
+    try:
+        p = Product.objects.get(id=product_id)
+    except Product.DoesNotExist:
+        return JsonResponse({"error": "Product not found"}, status=404)
+
+    # Find OrderItems related to this product or matching product name
+    items = OrderItem.objects.filter(Q(product=p) | Q(product_name__iexact=p.name)).select_related('order')
+    
+    matching_order_ids = set(items.values_list('order_id', flat=True))
+    summary_orders = Order.objects.filter(product_name__icontains=p.name)
+    for so in summary_orders:
+        matching_order_ids.add(so.id)
+
+    matching_orders = Order.objects.filter(id__in=matching_order_ids).order_by('-id')
+
+    order_history = []
+    total_units_sold = 0
+    total_revenue_generated = 0.0
+
+    for order in matching_orders:
+        order_prod_items = [it for it in order.items.all() if it.product_id == p.id or (it.product_name and it.product_name.strip().lower() == p.name.strip().lower())]
+        if order_prod_items:
+            qty = sum(it.quantity for it in order_prod_items)
+            amount = sum(float(it.price * it.quantity) for it in order_prod_items)
+        else:
+            qty = order.items_count
+            amount = float(order.total)
+
+        total_units_sold += qty
+        total_revenue_generated += amount
+
+        order_history.append({
+            "orderId": order.id,
+            "date": order.date,
+            "customer": order.customer,
+            "customerUsername": order.customer_username,
+            "customerPhone": order.customer_phone,
+            "address": order.address,
+            "quantity": qty,
+            "unitPrice": float(p.price),
+            "amount": amount,
+            "orderTotal": float(order.total),
+            "orderStatus": order.status,
+            "paymentMethod": order.payment_method,
+            "paymentStatus": order.payment_status,
+            "gardenerNote": order.gardener_note
+        })
+
+    return JsonResponse({
+        "success": True,
+        "product": p.to_dict(),
+        "stats": {
+            "totalOrders": len(order_history),
+            "totalUnitsSold": total_units_sold,
+            "totalRevenue": round(total_revenue_generated, 2),
+            "currentStock": p.stock,
+            "status": "active" if p.is_active else "deactivated"
+        },
+        "history": order_history
+    })
 
 
 @csrf_exempt
@@ -473,6 +661,7 @@ def auth_register_api(request):
             email = cleaned.get('email', '')
             username = cleaned.get('username') or email or data.get('username') or name.lower().replace(' ', '_')
             phone = cleaned.get('phone', '')
+            date_of_birth = cleaned.get('date_of_birth')
             role = cleaned.get('role', 'customer')
             password = cleaned.get('password', '')
 
@@ -481,6 +670,7 @@ def auth_register_api(request):
                 name=name,
                 email=email or username,
                 phone=phone,
+                date_of_birth=date_of_birth,
                 role=role,
                 garden_id='g-plantiko-01' if role == 'gardener' else '',
                 garden_name='Plantiko Bio-Garden' if role == 'gardener' else '',
@@ -490,14 +680,22 @@ def auth_register_api(request):
             user.set_password(password)
             user.save()
 
-            request.session['username'] = user.username
-            request.session.modified = True
+            is_eligible = user.is_age_eligible()
+            age = user.get_age()
+
+            if is_eligible:
+                request.session['username'] = user.username
+                request.session.modified = True
+                msg = "User registered successfully"
+            else:
+                msg = f"Account registered successfully! Note: Login is restricted to users aged between 25 and 40 (Your age is {age})."
 
             return JsonResponse({
                 "success": True,
-                "message": "User registered successfully",
-                "token": f"mock-jwt-token-{user.username}",
-                "user": user.to_dict()
+                "message": msg,
+                "can_login": is_eligible,
+                "token": f"mock-jwt-token-{user.username}" if is_eligible else None,
+                "user": user.to_dict() if is_eligible else None
             }, status=201)
         except Exception as e:
             return JsonResponse({"success": False, "error": str(e)}, status=400)
@@ -535,12 +733,14 @@ def auth_login_api(request):
             ).first()
 
             if not user:
+                from datetime import date
                 if (email_or_user.lower() in ['admin@plantiko.in', 'admin'] and password == 'admin') or \
                    (email_or_user.lower() in ['garden@plantiko.in', 'garden'] and password == 'garden'):
                     user = UserProfile(
                         username='admin@plantiko.in',
                         name='Master Kenji (Admin & Gardener)',
                         email='admin@plantiko.in',
+                        date_of_birth=date(1992, 5, 20),
                         role='gardener',
                         garden_id='g-plantiko-01',
                         garden_name='Plantiko Bio-Garden',
@@ -554,6 +754,7 @@ def auth_login_api(request):
                         username='alex',
                         name='Alex Rivera',
                         email='alex@plantiko.com',
+                        date_of_birth=date(1996, 6, 15),
                         role='customer',
                         points=1450,
                         status='Active Customer'
@@ -565,6 +766,7 @@ def auth_login_api(request):
                         username='edwin',
                         name='Edwin',
                         email='edwin@plantiko.com',
+                        date_of_birth=date(1998, 4, 10),
                         role='customer',
                         points=100,
                         status='Active Customer'
@@ -591,6 +793,19 @@ def auth_login_api(request):
                         "email": ["Account is inactive."]
                     }
                 }, status=403)
+
+            # Age restriction check: Only users between 25 and 40 can login
+            if user.date_of_birth:
+                age = user.get_age()
+                if age is not None and not (25 <= age <= 40):
+                    err_age_msg = f"Access restricted: Only users aged between 25 and 40 are permitted to log in. (Your age is {age})."
+                    return JsonResponse({
+                        "success": False,
+                        "error": err_age_msg,
+                        "field_errors": {
+                            "email": [err_age_msg]
+                        }
+                    }, status=403)
 
             # Check role compatibility for Gardener Login
             if requested_role and requested_role == 'gardener' and user.role not in ['gardener', 'admin']:
@@ -710,28 +925,44 @@ def orders_api(request):
                     gardener_note=data.get('gardenerNote', '')
                 )
 
-                # Create OrderItems breakdown
+                # Create OrderItems breakdown and decrement purchased stock
                 items_data = data.get('items', [])
                 if items_data:
                     for item in items_data:
                         prod_id = item.get('productId') or item.get('id')
-                        prod_obj = Product.objects.filter(id=prod_id).first()
+                        prod_obj = Product.objects.filter(id=prod_id).first() if prod_id else None
+                        if not prod_obj:
+                            item_name = item.get('productName') or item.get('name')
+                            if item_name:
+                                prod_obj = Product.objects.filter(name__iexact=item_name).first()
+
+                        item_qty = int(item.get('quantity', 1))
                         OrderItem.objects.create(
                             order=order,
                             product=prod_obj,
                             product_name=item.get('productName') or item.get('name', 'Levitating Plant'),
                             price=float(item.get('price', 0.00)),
-                            quantity=int(item.get('quantity', 1))
+                            quantity=item_qty
                         )
+
+                        # Deduct plant inventory stock by purchased quantity
+                        if prod_obj:
+                            prod_obj.stock = max(0, (prod_obj.stock or 0) - item_qty)
+                            prod_obj.save()
                 else:
-                    # Create single OrderItem summary
+                    # Create single OrderItem summary and deduct stock
+                    prod_obj = Product.objects.filter(name__iexact=product_name_summary).first()
+                    qty = order.items_count
                     OrderItem.objects.create(
                         order=order,
-                        product=None,
+                        product=prod_obj,
                         product_name=product_name_summary,
                         price=subtotal if subtotal > 0 else total,
-                        quantity=order.items_count
+                        quantity=qty
                     )
+                    if prod_obj:
+                        prod_obj.stock = max(0, (prod_obj.stock or 0) - qty)
+                        prod_obj.save()
 
                 # Clear DB Cart for logged in user upon order creation
                 if user:
@@ -741,12 +972,40 @@ def orders_api(request):
         except Exception as e:
             return JsonResponse({"error": f"Failed to save order in database: {str(e)}"}, status=400)
 
+    elif request.method in ['PATCH', 'PUT']:
+        try:
+            data = json.loads(request.body)
+            order_id = data.get('id') or data.get('orderId')
+            new_status = data.get('status')
+            gardener_note = data.get('gardenerNote')
+            if not order_id or not new_status:
+                return JsonResponse({"error": "Order ID and status are required"}, status=400)
+
+            order = None
+            for lookup_id in [order_id, f"#{order_id}", str(order_id).lstrip('#')]:
+                try:
+                    order = Order.objects.get(id=lookup_id)
+                    break
+                except Order.DoesNotExist:
+                    continue
+
+            if not order:
+                return JsonResponse({"error": f"Order {order_id} not found"}, status=404)
+
+            order.status = new_status
+            if gardener_note is not None:
+                order.gardener_note = gardener_note
+            order.save()
+            return JsonResponse(order.to_dict())
+        except Exception as e:
+            return JsonResponse({"error": f"Failed to update order status: {str(e)}"}, status=400)
+
     return JsonResponse({"error": "Method not allowed"}, status=405)
 
 
 @csrf_exempt
 def order_status_api(request, order_id):
-    if request.method == 'PATCH':
+    if request.method in ['PATCH', 'POST', 'PUT']:
         try:
             data = json.loads(request.body)
             new_status = data.get('status')
@@ -754,15 +1013,23 @@ def order_status_api(request, order_id):
             if not new_status:
                 return JsonResponse({"error": "Status is required"}, status=400)
                 
-            order = Order.objects.get(id=order_id)
+            order = None
+            for lookup_id in [order_id, f"#{order_id}", str(order_id).lstrip('#')]:
+                try:
+                    order = Order.objects.get(id=lookup_id)
+                    break
+                except Order.DoesNotExist:
+                    continue
+
+            if not order:
+                return JsonResponse({"error": f"Order {order_id} not found"}, status=404)
+
             order.status = new_status
             if gardener_note is not None:
                 order.gardener_note = gardener_note
             order.save()
 
             return JsonResponse(order.to_dict())
-        except Order.DoesNotExist:
-            return JsonResponse({"error": "Order not found"}, status=404)
         except Exception as e:
             return JsonResponse({"error": str(e)}, status=400)
             

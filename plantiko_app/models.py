@@ -44,6 +44,7 @@ class Product(models.Model):
     levitation_stability = models.CharField(max_length=100, blank=True)
     stock = models.IntegerField(default=10)
     description = models.TextField(blank=True)
+    is_active = models.BooleanField(default=True)
 
     def to_dict(self):
         return {
@@ -65,6 +66,9 @@ class Product(models.Model):
             "dimensions": self.dimensions,
             "levitationStability": self.levitation_stability,
             "description": self.description,
+            "isActive": self.is_active,
+            "is_active": self.is_active,
+            "status": "active" if self.is_active else "deactivated",
         }
 
     def __str__(self):
@@ -77,11 +81,27 @@ class UserProfile(models.Model):
     name = models.CharField(max_length=255)
     email = models.EmailField(blank=True)
     phone = models.CharField(max_length=50, blank=True)
+    date_of_birth = models.DateField(null=True, blank=True)
     role = models.CharField(max_length=50, default='customer') # 'customer' or 'gardener'/'admin'
     garden_id = models.CharField(max_length=100, blank=True)
     garden_name = models.CharField(max_length=255, blank=True)
     points = models.IntegerField(default=100)
     status = models.CharField(max_length=50, default='active')
+
+    def get_age(self):
+        if not self.date_of_birth:
+            return None
+        from datetime import date
+        today = date.today()
+        return today.year - self.date_of_birth.year - (
+            (today.month, today.day) < (self.date_of_birth.month, self.date_of_birth.day)
+        )
+
+    def is_age_eligible(self):
+        age = self.get_age()
+        if age is None:
+            return True
+        return 25 <= age <= 40
 
     def set_password(self, raw_password):
         self.password = make_password(raw_password)
@@ -101,6 +121,8 @@ class UserProfile(models.Model):
             "name": self.name,
             "email": self.email,
             "phone": self.phone,
+            "dateOfBirth": self.date_of_birth.strftime('%Y-%m-%d') if self.date_of_birth else None,
+            "age": self.get_age(),
             "role": self.role,
             "gardenId": self.garden_id,
             "gardenName": self.garden_name,

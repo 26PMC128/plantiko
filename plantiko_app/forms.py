@@ -21,6 +21,14 @@ class RegistrationForm(forms.Form):
         max_length=50, 
         required=False
     )
+    date_of_birth = forms.DateField(
+        required=True,
+        input_formats=['%Y-%m-%d', '%d/%m/%Y', '%d-%m-%Y', '%m/%d/%Y'],
+        error_messages={
+            'required': 'Date of birth is required.',
+            'invalid': 'Enter a valid date of birth (YYYY-MM-DD).'
+        }
+    )
     role = forms.CharField(
         required=False
     )
@@ -46,6 +54,16 @@ class RegistrationForm(forms.Form):
             except ValidationError:
                 raise ValidationError("Enter a valid email address format (e.g. user@example.com).")
         return email
+
+    def clean_date_of_birth(self):
+        dob = self.cleaned_data.get('date_of_birth')
+        if not dob:
+            raise ValidationError("Date of birth is required.")
+        from datetime import date
+        today = date.today()
+        if dob > today:
+            raise ValidationError("Date of birth cannot be in the future.")
+        return dob
 
     def clean_role(self):
         role = self.cleaned_data.get('role', 'customer')
